@@ -1,8 +1,11 @@
 # Diameters of the order and chain polytopes of a connected poset
 
+**Permanent record:** https://mathpreprints.org/RZACO.VZPUW  
 **Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.23716602  
 **Preprint (Zenodo, v2.10):** https://doi.org/10.5281/zenodo.23968824  
-**Hexagon Math:** https://hexagonmath.org/2611.00523
+**Hexagon Math:** https://hexagonmath.org/2611.00523  
+**Palomar entry:** https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000156&version=1  
+**Blog and proof news:** https://mathpreprints.org/u/davegoel/lean/repo/paper_diameters-order-chain-polytopes/
 
 What is in this repository:
 
