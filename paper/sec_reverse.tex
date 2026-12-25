@@ -1,0 +1,280 @@
+\section{Order diameter at most two implies chain diameter at most four}\label{rv-sec:upper}
+In this section $P$ is an arbitrary finite poset. The proof has two steps. First, the hypothesis $\diam\OP(P)\le2$ forces a local structure: two incomparable elements that have a third element incomparable to both have a common lower bound or a common upper bound (Lemma~\ref{rv-lem:pair}), since otherwise two particular ideals would have no common neighbor. Then, for a split $(A,B)$ of an antichain $U$, one step at each end replaces the elements of $U$ below a maximal element $t$ by $t$ itself, and the common lower bounds given by Lemma~\ref{rv-lem:pair} join the two new antichains in at most two steps; so $d_{\CP}(A,B)\le1+2+1=4$.
+
+A \emph{common lower bound} of $p$ and $q$ is an element $z$ with $z\le p$ and $z\le q$; common upper bounds are defined dually.
+
+\begin{lemma}[Pair lemma]\label{rv-lem:pair}
+Suppose that $\diam\OP(P)\le2$. Let $p,q$ be incomparable elements of $P$, and suppose that some third element $r\notin\{p,q\}$ is incomparable to both. Then $p$ and $q$ have a common lower bound or a common upper bound.
+\end{lemma}
+\begin{proof}
+The sets $I={\downarrow}p\cup{\downarrow}q$ and $J=P\setminus({\uparrow}p\cup{\uparrow}q)$ are ideals. An element $x\in I\setminus J$ satisfies $x\le p$ or $x\le q$, and $x\ge p$ or $x\ge q$. As $p,q$ are incomparable, this forces $x\in\{p,q\}$; hence $I\setminus J=\{p,q\}$. Also $r\in J\setminus I$. Thus $I$ and $J$ are not nested, and therefore not adjacent, and since $\diam\OP(P)\le2$ there is an ideal $K$ adjacent to both. By Theorem~\ref{thm:adjacency}, $K$ is nested with $I$ and with $J$. The cases $J\subseteq K\subseteq I$ and $I\subseteq K\subseteq J$ are impossible, since $r\in J\setminus I$ and $p\in I\setminus J$. So $K\subseteq I\cap J$ or $K\supseteq I\cup J$.
+
+Suppose that $p,q$ have no common lower bound and no common upper bound. Then ${\downarrow}p$ and ${\downarrow}q$ are disjoint, and no element of ${\downarrow}p$ is comparable to an element of ${\downarrow}q$: if $x\le p$, $y\le q$ and $x\le y$, then $x$ is a common lower bound, and similarly if $y\le x$. Dually for ${\uparrow}p$ and ${\uparrow}q$. If $K\subseteq I\cap J$, then $I\setminus K$ contains $p$ and $q$ and lies in ${\downarrow}p\cup{\downarrow}q$, so it is not connected. If $K\supseteq I\cup J$, then $K\setminus J$ contains $I\setminus J=\{p,q\}$ and lies in $P\setminus J={\uparrow}p\cup{\uparrow}q$, so it is not connected. Both contradict Theorem~\ref{thm:adjacency}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rv-thm:upper}]
+By Lemma~\ref{lem:split} it suffices to show $d_{\CP}(A,B)\le4$ for every split $(A,B)$ of an antichain $U$. We may assume $U\ne\varnothing$. Pick $u\in U$ and a maximal element $t$ of $P$ with $t\ge u$. Let $U_t=U\cap{\downarrow}t$; it contains $u$. If $t\in U$ then $t=u$ and $U_t=\{u\}$. Put
+\[
+ U'=(U\setminus U_t)\cup\{t\},\qquad A_t=(A\setminus U_t)\cup\{t\},\qquad B_t=(B\setminus U_t)\cup\{t\}.
+\]
+The set $U'$ is an antichain: $t$ is maximal and lies above no element of $U\setminus U_t$. The difference $A\sd A_t$ is empty if $A\cap U_t=\{t\}$, and otherwise it is $(A\cap U_t)\cup\{t\}$, which is connected because every element of $A\cap U_t$ lies below $t$; so $A$ and $A_t$ are equal or adjacent. In the same way $B_t$ and $B$ are equal or adjacent. Moreover $A_t\sd B_t=U\setminus U_t$ and $A_t\cup B_t=U'$.
+
+If $|U\setminus U_t|\le2$, then $d_{\CP}(A_t,B_t)\le|A_t\sd B_t|\le2$ by Proposition~\ref{prop:components}. Otherwise let $v\in U\setminus U_t$ be arbitrary. Then $v$ and $t$ are incomparable, since $v\notin{\downarrow}t$ and $t$ is maximal, and any $r\in U\setminus(U_t\cup\{v\})$ is a third element incomparable to both. By Lemma~\ref{rv-lem:pair}, $v$ and $t$ have a common lower bound or a common upper bound. Since $t$ is maximal, its only upper bound is $t$ itself, and $v\not\le t$; hence $v$ and $t$ have no common upper bound, and there is a common lower bound $z_v$, with $z_v<v$ and $z_v<t$. Let $M_t$ be the set of minimal elements $m$ of $P$ with $m\le t$. It is a nonempty antichain, and $t\notin M_t$ because $z_v<t$. No element of $U\setminus U_t$ lies below $t$, so $M_t$ is disjoint from $U'$. Every $v\in U\setminus U_t$ lies above an element of $M_t$, namely any minimal element $m$ of $P$ with $m\le z_v$ (as $z_v<v$ and $z_v<t$). Hence $A_t\sd M_t=(A\setminus U_t)\cup\{t\}\cup M_t$ is connected through $t$, which lies above $M_t$, and in the same way $M_t\sd B_t=M_t\cup(B\setminus U_t)\cup\{t\}$ is connected. Hence $(A_t,M_t,B_t)$ is a walk.
+
+In both cases $d_{\CP}(A,B)\le1+2+1=4$.
+\end{proof}
+
+\section{Connected posets with order diameter two and chain diameter four}\label{rv-sec:construction}
+In this section the letters $a_i$, $b_j$, $h$, $\sigma$, $A$, $B$, $U$, $Q$, $T$, $W$ and $Z_A$, $Z_B$ denote elements, maps and sets of the poset $P_n$ defined below, not of the band; in particular $A$, $B$ and $U$ are the specific antichains of Definition~\ref{rv-def:P}.
+
+The poset $P_n$ is built so that the two antichains $A$ and $B$ of targets are far apart in the graph of $\CP(P_n)$, while all ideals stay close in the graph of $\OP(P_n)$. Subsection~\ref{rv-sec:order} shows that any two ideals are at distance at most $2$ in the graph of $\OP(P_n)$. Subsection~\ref{rv-sec:chain} lists the antichains that are equal or adjacent to $A$, and by symmetry those for $B$, and shows that no walk of length at most $3$ joins $A$ to $B$. The reason is that an antichain equal or adjacent to $A$ either lies in ${\downarrow}A$ or still contains at least $n-1$ targets of $A$ (Lemma~\ref{rv-lem:neighbors}), the same holds for $B$, and no antichain of either kind for $A$ is equal or adjacent to one for $B$ (Proposition~\ref{rv-prop:nowalk}). The upper bound $\diam\CP(P_n)\le4$ is Theorem~\ref{rv-thm:upper}.
+
+\subsection{The construction}
+
+\needspace{10\baselineskip}
+\begin{definition}\label{rv-def:P}
+Let $n\ge2$ and $[n]=\{1,\dots,n\}$. The poset $P_n$ has the following elements:
+\begin{itemize}[leftmargin=*]
+ \item the \emph{targets} $a_i$ and $b_j$ $(i,j\in[n])$; put $A=\{a_1,\dots,a_n\}$, $B=\{b_1,\dots,b_n\}$ and $U=A\cup B$;
+ \item for each $2$-element subset $E\subseteq[n]$, two \emph{pair minima} $m_E$ and $m'_E$; we also write $m_{ik}=m_{ki}=m_{\{i,k\}}$ and $m'_{jl}=m'_{lj}=m'_{\{j,l\}}$; put $M_A=\{m_E\}$ and $M_B=\{m'_E\}$, where $E$ runs over the $2$-element subsets of $[n]$;
+ \item the \emph{lower connectors} $y_i$ and $y'_j$ $(i,j\in[n])$; put $Y_A=\{y_1,\dots,y_n\}$ and $Y_B=\{y'_1,\dots,y'_n\}$;
+ \item the \emph{hub} $h$;
+ \item the \emph{upper connectors} $w_i$ and $w'_j$ $(i,j\in[n])$; put $W_A=\{w_1,\dots,w_n\}$, $W_B=\{w'_1,\dots,w'_n\}$ and $W=W_A\cup W_B$;
+ \item the \emph{tops} $t_{ij}$ $(i,j\in[n])$; put $T=\{t_{ij}\}$.
+\end{itemize}
+The order is the reflexive and transitive closure of the relations
+\[
+\begin{gathered}
+ m_E<y_i\ (i\in E),\qquad y_i<a_i,\qquad y_i<h,\qquad m'_E<y'_j\ (j\in E),\qquad y'_j<b_j,\qquad y'_j<h,\\
+ a_i<w_i,\qquad h<w_i,\qquad b_j<w'_j,\qquad h<w'_j,\qquad w_i<t_{ij},\qquad w'_j<t_{ij}.
+\end{gathered}
+\]
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.05cm,every node/.style={font=\scriptsize}]
+ \tikzset{pt/.style={circle,fill,inner sep=1.3pt}}
+ \node[pt,label=below:{$m_{12}$}] (m) at (1.5,0) {};
+ \node[pt,label=below:{$m'_{12}$}] (mp) at (6.5,0) {};
+ \node[pt,label=left:{$y_1$}] (y1) at (0.5,1) {};
+ \node[pt,label=right:{$y_2$}] (y2) at (2.5,1) {};
+ \node[pt,label=left:{$y'_1$}] (x1) at (5.5,1) {};
+ \node[pt,label=right:{$y'_2$}] (x2) at (7.5,1) {};
+ \node[pt,label=left:{$a_1$}] (a1) at (0,2) {};
+ \node[pt,label=left:{$a_2$}] (a2) at (2,2) {};
+ \node[pt,label={[label distance=1pt]above:{$h$}}] (h) at (4,2.5) {};
+ \node[pt,label=right:{$b_1$}] (b1) at (6,2) {};
+ \node[pt,label=right:{$b_2$}] (b2) at (8,2) {};
+ \node[pt,label=left:{$w_1$}] (w1) at (1,3) {};
+ \node[pt,label=left:{$w_2$}] (w2) at (3,3) {};
+ \node[pt,label=right:{$w'_1$}] (wp1) at (5,3) {};
+ \node[pt,label=right:{$w'_2$}] (wp2) at (7,3) {};
+ \node[pt,label=above:{$t_{11}$}] (t11) at (2.5,4) {};
+ \node[pt,label=above:{$t_{12}$}] (t12) at (3.5,4) {};
+ \node[pt,label=above:{$t_{21}$}] (t21) at (4.5,4) {};
+ \node[pt,label=above:{$t_{22}$}] (t22) at (5.5,4) {};
+ \draw (m)--(y1) (m)--(y2) (mp)--(x1) (mp)--(x2);
+ \draw (y1)--(a1) (y2)--(a2) (y1)--(h) (y2)--(h) (x1)--(b1) (x2)--(b2) (x1)--(h) (x2)--(h);
+ \draw (a1)--(w1) (a2)--(w2) (h)--(w1) (h)--(w2) (h)--(wp1) (h)--(wp2) (b1)--(wp1) (b2)--(wp2);
+ \draw (w1)--(t11) (w1)--(t12) (w2)--(t21) (w2)--(t22) (wp1)--(t11) (wp1)--(t21) (wp2)--(t12) (wp2)--(t22);
+\end{tikzpicture}
+\caption{The Hasse diagram of $P_2$. Theorem~\ref{rv-thm:main} requires $n\ge4$; for every $n$ there are pair minima $m_E$ and $m'_E$ for each $2$-element subset $E$ of $[n]$, and one top $t_{ij}$ for each pair $(i,j)$.}\label{fig:Pn}
+\end{figure}
+
+Figure~\ref{fig:Pn} shows $P_2$. In $P_n$, $y_i$ lies above the $n-1$ pair minima $m_{ik}$ $(k\ne i)$, each pair minimum $m_{ik}$ lies below $a_i$ and $a_k$, and $t_{ij}$ lies above $a_i$ and $b_j$. The number of elements is $2n+n(n-1)+2n+1+2n+n^2=2n^2+5n+1$, which is $53$ for $n=4$. The function $\rho$ with values $0$ on $M_A\cup M_B$, $1$ on $Y_A\cup Y_B$, $2$ on $U\cup\{h\}$, $3$ on $W$ and $4$ on $T$, which we call the \emph{rank}, increases by one along each listed relation; hence the reflexive and transitive closure of these relations is antisymmetric, $P_n$ is a poset, and $p<q$ implies $\rho(p)<\rho(q)$. We also use
+\[
+ Q=M_A\cup M_B\cup Y_A\cup Y_B,\qquad \Lambda_A=M_A\cup Y_A\cup A,\qquad \Lambda_B=M_B\cup Y_B\cup B,
+\]
+so that $P_n$ is the disjoint union of $\Lambda_A$, $\Lambda_B$, $\{h\}$, $W$ and $T$. For a target $u$ we write $u^-$ for its lower connector and $u^+$ for its upper connector: $a_i^-=y_i$, $a_i^+=w_i$, $b_j^-=y'_j$, $b_j^+=w'_j$.
+
+Let $\sigma$ be the involution of $P_n$ that exchanges $a_i$ and $b_i$, $m_E$ and $m'_E$, $y_i$ and $y'_i$, $w_i$ and $w'_i$, and $t_{ij}$ and $t_{ji}$, and fixes $h$. It maps the listed relations onto the listed relations, so it is an automorphism of $P_n$ that exchanges $A$ and $B$ and fixes $h$; it induces automorphisms of the graphs of $\OP(P_n)$ and $\CP(P_n)$.
+
+\needspace{8\baselineskip}
+\begin{lemma}\label{rv-lem:structure}
+In $P_n$:
+\begin{enumerate}
+ \item\label{rv-it:target} The elements below $a_i$ are $y_i$ and the $m_{ik}$ $(k\ne i)$; they all lie in ${\downarrow}y_i$. The elements above $a_i$ are $w_i$ and $t_{i1},\dots,t_{in}$; they all lie in ${\uparrow}w_i$. Applying $\sigma$ gives the same statement for $b_j$, with $y'_j$, the $m'_{jl}$, $w'_j$ and $t_{1j},\dots,t_{nj}$.
+ \item\label{rv-it:hub} ${\downarrow}h=Q\cup\{h\}$ and ${\uparrow}h=\{h\}\cup W\cup T$. So $h$ is comparable to every element outside $U\cup\{h\}$ and to no target, and every element of $Q$ lies below every element of $W\cup T$.
+ \item\label{rv-it:sides} No element of $\Lambda_A$ is comparable to an element of $\Lambda_B$.
+ \item\label{rv-it:upper} Every element of $W_A\cup T$ lies above exactly one target of $A$ ($w_i$ and $t_{ij}$ above $a_i$), and no element of $W_A$ lies above a target of $B$. The same holds for $W_B\cup T$ and $B$ ($t_{ij}$ lies above $b_j$). The sets $W$ and $T$ are antichains.
+ \item\label{rv-it:conn} The comparability graph of $P_n$ is connected.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The proof is a direct check of the listed relations. The only relation with $a_i$ on the right is $y_i<a_i$, and the only ones with $y_i$ on the right are $m_{ik}<y_i$; this gives the elements below $a_i$. The only relation with $a_i$ on the left is $a_i<w_i$, and above $w_i$ there are only the $t_{ij}$; this gives the elements above $a_i$ and proves~\ref{rv-it:target}. Below $h$ are the lower connectors and, below them, all pair minima (each $2$-element subset $E$ contains some $i$, and $m_E<y_i$); above $h$ are all upper connectors and, above them, all tops. This proves~\ref{rv-it:hub}. For~\ref{rv-it:sides}: the elements above an element of $\Lambda_A$ lie in $\Lambda_A\cup\{h\}\cup W\cup T$ (by~\ref{rv-it:target} and~\ref{rv-it:hub}, as ${\uparrow}y_i=\{y_i,a_i\}\cup{\uparrow}h$), and symmetrically for $\Lambda_B$; so no element of $\Lambda_B$ lies above an element of $\Lambda_A$, and conversely. Item~\ref{rv-it:upper} follows from ${\downarrow}w_i=\{w_i,a_i,h\}\cup Q$ and ${\downarrow}t_{ij}=\{t_{ij},w_i,w'_j,a_i,b_j,h\}\cup Q$; elements of equal rank are incomparable, since $p<q$ implies $\rho(p)<\rho(q)$. Finally every element outside $U$ is comparable to $h$ or equal to it, and every target $u$ is comparable to $u^-$; this gives~\ref{rv-it:conn}.
+\end{proof}
+
+
+\needspace{9\baselineskip}
+\subsection{The order diameter of \texorpdfstring{$P_n$}{Pn}}\label{rv-sec:order}
+Throughout this subsection $n\ge2$ and $P=P_n$.
+
+
+\begin{lemma}\label{rv-lem:keyfacts}
+In $P_n$:
+\begin{enumerate}
+ \item Every ideal $I$ with $h\in I$ is connected.
+ \item For every ideal $J$ with $h\notin J$, the set $P\setminus J$ is connected and contains ${\uparrow}h$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $I$ contains ${\downarrow}h=Q\cup\{h\}$. Every element of $I$ outside $U$ is $h$ or comparable to $h$ (Lemma~\ref{rv-lem:structure}\ref{rv-it:hub}), and every target $u\in I$ is comparable to $u^-\in Q\subseteq I$.
+(ii) $P\setminus J$ is an up-set (filter) that contains $h$, so it contains ${\uparrow}h=\{h\}\cup W\cup T$. Every element of $P\setminus J$ outside $U$ is $h$ or comparable to $h$, and every target $u\in P\setminus J$ is comparable to $u^+\in W\subseteq P\setminus J$.
+\end{proof}
+
+Now let $I,J$ be ideals with $h\in I$ and $h\notin J$; we call $(I,J)$ a \emph{mixed pair}. Let $\Gamma_h$ be the component of $I\setminus J$ that contains $h$, and let $\Iso(I,J)$ be the set of targets $u\in I\setminus J$ with $u^-\in J$ and $u^+\notin I$.
+
+\needspace{8\baselineskip}
+\begin{lemma}[Mixed pairs]\label{rv-lem:mixed}
+Let $(I,J)$ be a mixed pair.
+\begin{enumerate}
+ \item\label{rv-it:mJ} $Q\subseteq I$, $J\subseteq Q\cup U$, and $J\setminus I\subseteq U$.
+ \item\label{rv-it:mone} If $J\cap(A\cup Y_A)$ is nonempty, its elements lie in one component of $J$, and this component is contained in $\Lambda_A$. The same holds for $J\cap(B\cup Y_B)$ and $\Lambda_B$ (apply $\sigma$).
+ \item\label{rv-it:miso} $I\setminus J=\Gamma_h\cup\Iso(I,J)$, and every $u\in\Iso(I,J)$ forms a component $\{u\}$ of $I\setminus J$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{rv-it:mJ} $Q\subseteq{\downarrow}h\subseteq I$. Since $J$ is an ideal without $h$, it contains no element of ${\uparrow}h=\{h\}\cup W\cup T$; hence $J\subseteq Q\cup U\subseteq I\cup U$.
+
+\ref{rv-it:mone} Each element of $A\cup Y_A$ has an index: $a_k$ and $y_k$ have index $k$, and both lie above every $m_{kl}$ $(l\ne k)$. Let $z,z'\in J\cap(A\cup Y_A)$ have indices $k,l$. If $k=l$, then $z,z'$ are equal or comparable. If $k\ne l$, then $m_{kl}\in J$ lies below both. Hence $z$ and $z'$ lie in one component of $J$. By Lemma~\ref{rv-lem:structure}\ref{rv-it:sides} and $J\subseteq Q\cup U=\Lambda_A\cup\Lambda_B$, every component of $J$ lies in $\Lambda_A$ or in $\Lambda_B$. The component that contains $J\cap(A\cup Y_A)$ meets $A\cup Y_A\subseteq\Lambda_A$, so it lies in $\Lambda_A$.
+
+\ref{rv-it:miso} Every element of $I\setminus J$ outside $U$ is $h$ or comparable to $h\in I\setminus J$, so it lies in $\Gamma_h$. Let $u\in I\setminus J$ be a target. If $u^-\notin J$, then $u^-\in Q\setminus J\subseteq I\setminus J$ joins $u$ to $h$. If $u^+\in I$, then $u^+\in I\setminus J$ by~\ref{rv-it:mJ}, and it joins $u$ to $h$. Otherwise $u\in\Iso(I,J)$: the elements below $u$ lie in ${\downarrow}u^-\subseteq J$, and the elements above $u$ lie in ${\uparrow}u^+$, which is disjoint from $I$ (Lemma~\ref{rv-lem:structure}\ref{rv-it:target}). So no element of $I\setminus J$ is comparable to $u$.
+\end{proof}
+
+\begin{lemma}[A common neighbor of $I$ and $J$]\label{rv-lem:repair}
+Let $(I,J)$ be a mixed pair, and suppose that $w_i\notin I$ and $w'_j\notin I$ for some $i,j\in[n]$. Let $\Gamma$ be the component of $P\setminus I$ that contains $w_i$, and $K=I\cup\Gamma$. Then:
+\begin{enumerate}
+ \item\label{rv-it:rall} $\Gamma$ contains every element of $W\setminus I$ and every element of $U\setminus I$;
+ \item\label{rv-it:rK} $K$ is an ideal adjacent to $I$, and $J\subset K$;
+ \item\label{rv-it:rKJ} $K\setminus J$ is connected, so $K$ is adjacent to $J$, and $d_{\OP}(I,J)\le2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{rv-it:rall} Since $I$ is an ideal, a top above an element outside $I$ is outside $I$. Let $w_k\notin I$. Then $t_{kj},t_{ij}\notin I$, and $(w_k,t_{kj},w'_j,t_{ij},w_i)$ is a path in the comparability graph of $P\setminus I$; so $w_k\in\Gamma$. Let $w'_l\notin I$. Then $t_{il}\notin I$, and $(w'_l,t_{il},w_i)$ is such a path; hence $w'_l\in\Gamma$. A target $u\notin I$ has $u^+\notin I$, so $u$ is joined to $u^+\in\Gamma$.
+
+\ref{rv-it:rK} $K$ is an ideal by Lemma~\ref{rv-lem:components} (with the ideals $I\subseteq P$). $K\setminus I=\Gamma$ is connected, so $K$ is adjacent to $I$. By Lemma~\ref{rv-lem:mixed}\ref{rv-it:mJ}, $J\subseteq Q\cup U$; here $Q\subseteq I$, and every target of $J$ outside $I$ lies in $\Gamma$ by~\ref{rv-it:rall}. Hence $J\subseteq K$, and $J\ne K$ since $h\in K\setminus J$.
+
+\ref{rv-it:rKJ} By~\ref{rv-it:rall}, $K$ contains all of $W$, and $W\cap J=\varnothing$. Every element of $K\setminus J$ outside $U$ is $h$ or comparable to $h$; every target $u\in K\setminus J$ is comparable to $u^+\in K\setminus J$, which is comparable to $h$. So $K\setminus J$ is connected, and $(I,K,J)$ is a path in the graph of $\OP(P)$.
+\end{proof}
+
+\begin{proposition}\label{rv-prop:mixed}
+For every mixed pair $(I,J)$, $d_{\OP}(I,J)\le2$.
+\end{proposition}
+\begin{proof}
+Let $\Iso=\Iso(I,J)$ and $\Theta=\Iso\cup(J\setminus I)$, a set of targets. For $u\in\Iso$ we have $u^+\notin I$ by definition; for $u\in J\setminus I$ we have $u\notin I$, hence $u^+\notin I$. Hence if $\Theta$ meets both $A$ and $B$, Lemma~\ref{rv-lem:repair} applies; otherwise $\Theta\subseteq A$ or $\Theta\subseteq B$, since every target lies in $A$ or in $B$. The automorphism $\sigma$ fixes $h$, so it maps mixed pairs to mixed pairs; it exchanges $A$ and $B$, and $\sigma(u^-)=\sigma(u)^-$ and $\sigma(u^+)=\sigma(u)^+$ for every target $u$. Hence $\Iso(\sigma I,\sigma J)=\sigma(\Iso(I,J))$ and $\sigma J\setminus\sigma I=\sigma(J\setminus I)$, so $\sigma$ carries $\Theta$ to the corresponding set of $(\sigma I,\sigma J)$. As $\sigma$ preserves distances, we may assume from now on that $\Theta\subseteq A$.
+
+If $\Theta=\varnothing$, then $J\subseteq I$ and $I\setminus J=\Gamma_h$ is connected (Lemma~\ref{rv-lem:mixed}\ref{rv-it:miso}), so $I$ and $J$ are adjacent.
+
+Let $\Theta\ne\varnothing$. Then $J\cap(A\cup Y_A)\ne\varnothing$: a target of $J\setminus I$ lies in $J\cap A$, and $u\in\Iso$ has $u^-\in J\cap Y_A$. Let $J_1$ be the component of $J$ that contains $J\cap(A\cup Y_A)$ (Lemma~\ref{rv-lem:mixed}\ref{rv-it:mone}); then $J_1\subseteq\Lambda_A$. Put $K=J\setminus J_1$. By Lemma~\ref{rv-lem:components} (with the ideals $\varnothing\subseteq J$), $K$ is an ideal, and $J\setminus K=J_1$ is connected; so $K$ is adjacent to $J$. Since $J\setminus I\subseteq J\cap A\subseteq J_1$, we have $K\subseteq I$, and
+\[
+ I\setminus K=(I\setminus J)\cup(I\cap J_1)=\Gamma_h\cup\Iso\cup(I\cap J_1).
+\]
+We show that every element of this set is joined to $h$ inside it; then $I\setminus K$ is connected, and $K$ is adjacent to $I$ (note $h\in I\setminus K$).
+\begin{itemize}[leftmargin=*]
+ \item Elements of $\Gamma_h$: by definition.
+ \item Elements of $I\cap J_1$ in $Q$: they are comparable to $h$.
+ \item Targets in $I\cap J_1$: such a target is some $a_k$, as $J_1\subseteq\Lambda_A$. Then $y_k\in J$ lies in $J_1$ by the choice of $J_1$, and in $Q\subseteq I$; hence $y_k\in I\cap J_1$ is comparable to $a_k$ and to $h$.
+ \item Elements of $\Iso$: they are targets of $A$, since $\Iso\subseteq\Theta\subseteq A$. For $a_k\in\Iso$, $y_k=a_k^-\in J\cap Y_A\subseteq J_1$ and $y_k\in Q\subseteq I$; so $y_k\in I\cap J_1$ is comparable to $a_k$ and to $h$.
+\end{itemize}
+Hence $(I,K,J)$ is a path, and $d_{\OP}(I,J)\le2$.
+\end{proof}
+
+\begin{theorem}\label{rv-thm:order}
+For every $n\ge2$, $\diam\OP(P_n)=2$.
+\end{theorem}
+\begin{proof}
+Let $I,J$ be ideals. If both contain $h$, both are connected by Lemma~\ref{rv-lem:keyfacts}, so both are adjacent to $\varnothing$. If neither contains $h$, then $P\setminus I$ and $P\setminus J$ are connected, so both are adjacent to $P$. Otherwise one of them contains $h$ and the other does not, and Proposition~\ref{rv-prop:mixed} applies. Hence $\diam\OP(P_n)\le2$. The ideals $\{m_{12}\}$ and $\{m'_{12}\}$ are not nested, so they are not adjacent, and $\diam\OP(P_n)\ge2$.
+\end{proof}
+
+\subsection{The chain diameter of \texorpdfstring{$P_n$}{Pn}}\label{rv-sec:chain}
+Throughout this subsection $n\ge2$ and $P=P_n$. For an antichain $X$ let $\mathcal N[X]$ be the set of antichains that are equal or adjacent to $X$. We list the forms that a member of $\mathcal N[A]$ can take; by the automorphism $\sigma$ this also describes $\mathcal N[B]$.
+
+Let $Z_A$ be the set of elements outside $A$ that are incomparable to every target of $A$. By Lemma~\ref{rv-lem:structure}, ${\downarrow}A=\Lambda_A$ and ${\uparrow}A=A\cup W_A\cup T$, so
+\[
+ Z_A=\Lambda_B\cup\{h\}\cup W_B,\qquad Z_B=\Lambda_A\cup\{h\}\cup W_A.
+\]
+
+In the next lemma, the type labels (D), (E), (L) and (H) stand for deletion, extension, lower and higher.
+
+\begin{lemma}[Neighbors of $A$]\label{rv-lem:neighbors}
+Every antichain $X\in \mathcal N[A]$ with $X\ne A$ has one of the following forms.
+\begin{enumerate}
+ \item[\textup{(D)}] $X=A\setminus\{a_i\}$ for some $i$.
+ \item[\textup{(E)}] $X=A\cup\{z\}$ for some $z\in Z_A$.
+ \item[\textup{(L)}] $X=(A\setminus R)\cup S$, where $\varnothing\ne R\subseteq A$, $\varnothing\ne S\subseteq M_A\cup Y_A$, and every element of $S$ lies below some element of $R$ and below no element of $A\setminus R$.
+ \item[\textup{(H)}] $X=(A\setminus\{a_i\})\cup S$ for some $i$, where $S=\{w_i\}$ or $\varnothing\ne S\subseteq\{t_{i1},\dots,t_{in}\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $R=A\setminus X$ and $S=X\setminus A$. By Theorem~\ref{thm:adjacency}, $A\sd X=R\cup S$ is connected. If $S=\varnothing$, then $R$ is a connected subset of an antichain, so $|R|=1$: type (D). If $R=\varnothing$, then $S$ is a connected subset of the antichain $X$, so $S=\{z\}$; as $A\cup\{z\}$ is an antichain, $z\in Z_A$: type (E).
+
+Let $R,S\ne\varnothing$. Since $R$ and $S$ are antichains and $R\cup S$ is connected with at least two elements, every $s\in S$ is comparable to some element of $R$; and since $X$ is an antichain, $s$ is comparable to no element of $A\setminus R$. Thus $s\in({\downarrow}A\cup{\uparrow}A)\setminus A=M_A\cup Y_A\cup W_A\cup T$. Every element of $M_A\cup Y_A\subseteq Q$ lies below every element of $W_A\cup T$ (Lemma~\ref{rv-lem:structure}\ref{rv-it:hub}), so the antichain $S$ lies in $M_A\cup Y_A$ or in $W_A\cup T$. In the first case $X$ has type (L). In the second case every $s\in S$ lies above exactly one target of $A$ (Lemma~\ref{rv-lem:structure}\ref{rv-it:upper}), which belongs to $R$. In the connected bipartite comparability graph on $R\cup S$, every element of $S$ then has exactly one neighbor; a path between two elements of $R$ would pass through an element of $S$ with two neighbors in $R$. So $R=\{a_i\}$ for some $i$, and $S$ is an antichain in ${\uparrow}a_i\setminus\{a_i\}=\{w_i,t_{i1},\dots,t_{in}\}$. As $w_i$ lies below every $t_{ij}$, either $S=\{w_i\}$ or $S\subseteq\{t_{i1},\dots,t_{in}\}$: type (H).
+\end{proof}
+
+Applying $\sigma$, we see that every $Y\in \mathcal N[B]$ with $Y\ne B$ has one of the forms (D$'$) $B\setminus\{b_j\}$; (E$'$) $B\cup\{z\}$ with $z\in Z_B$; (L$'$) $(B\setminus R)\cup S$ with $\varnothing\ne R\subseteq B$, $\varnothing\ne S\subseteq M_B\cup Y_B$, where every element of $S$ lies below some element of $R$ and below no element of $B\setminus R$; (H$'$) $(B\setminus\{b_j\})\cup S$ with $S=\{w'_j\}$ or $\varnothing\ne S\subseteq\{t_{1j},\dots,t_{nj}\}$.
+
+\begin{lemma}[Isolated elements]\label{rv-lem:isolated}
+Let $X,Y$ be antichains and $G=X\sd Y$. If $x\in X\setminus Y$ is comparable to no element of $Y$, then no element of $G$ is comparable to $x$. Consequently, if moreover $|G|\ge2$, then $G$ is not connected. The same holds with $X$ and $Y$ exchanged.
+\end{lemma}
+\begin{proof}
+An element of $G$ comparable to $x$ would lie in $X$ or in $Y$. It is not in the antichain $X$, which contains $x$, and not in $Y$ by hypothesis.
+\end{proof}
+
+We record which elements of a neighbor of $B$ are equal or comparable to targets of $A$. Call an element $z$ \emph{attached} to a target $u$ if $z=u$ or $z$ is comparable to $u$.
+
+\begin{lemma}\label{rv-lem:attached}
+Let $Y\in \mathcal N[B]$.
+\begin{enumerate}
+ \item\label{rv-it:aDL} If $Y=B$ or $Y$ has type \textup{(D$'$)} or \textup{(L$'$)}, then $Y\subseteq\Lambda_B$, and no element of $Y$ is attached to a target of $A$.
+ \item\label{rv-it:aE} If $Y=B\cup\{z\}$ has type \textup{(E$'$)}, then $z$ is the only element of $Y$ that can be attached to a target of $A$, and it is attached to at most two of them.
+ \item\label{rv-it:aH} If $Y=(B\setminus\{b_j\})\cup S$ has type \textup{(H$'$)}, then $Y\cap A=\varnothing$, the only elements of $Y$ comparable to targets of $A$ are the tops $t_{pj}\in S$, and $t_{pj}$ is comparable to $a_p$ only.
+\end{enumerate}
+The same statements hold with $A$ and $B$ exchanged, for $X\in \mathcal N[A]$.
+\end{lemma}
+\begin{proof}
+\ref{rv-it:aDL} follows from Lemma~\ref{rv-lem:structure}\ref{rv-it:sides}. For~\ref{rv-it:aE}: $B\subseteq\Lambda_B$, and $z\in Z_B=\Lambda_A\cup\{h\}\cup W_A$. If $z=a_k$, it is attached to $a_k$ only; if $z=m_{ik}$, to $a_i$ and $a_k$; if $z=y_i$, to $a_i$ only; if $z=h$, to none; if $z=w_i$, to $a_i$ only (Lemma~\ref{rv-lem:structure}). For~\ref{rv-it:aH}: the elements of $B\setminus\{b_j\}\subseteq\Lambda_B$ are comparable to no target of $A$, by Lemma~\ref{rv-lem:structure}\ref{rv-it:sides}, as $A\subseteq\Lambda_A$; $w'_j$ is comparable to no target of $A$, and $t_{pj}$ is comparable to $a_p$ only, by Lemma~\ref{rv-lem:structure}\ref{rv-it:target}.
+\end{proof}
+
+\begin{proposition}\label{rv-prop:nowalk}
+Let $n\ge4$. For all $X\in \mathcal N[A]$ and $Y\in \mathcal N[B]$, the set $X\sd Y$ is nonempty and disconnected. In particular $X\ne Y$, and $X$ and $Y$ are not adjacent.
+\end{proposition}
+\begin{proof}
+Let $G=X\sd Y$. We call $X$ \emph{low} if $X=A$ or $X$ has type (D) or (L), so that $X\subseteq\Lambda_A$ is nonempty; similarly $Y$ is low if $Y=B$ or $Y$ has type (D$'$) or (L$'$). Otherwise $X$ has type (E) or (H) and contains at least $n-1$ targets of $A$, and similarly for $Y$.
+
+\emph{Case 1: $X$ and $Y$ are low.} Then $X\subseteq\Lambda_A$ and $Y\subseteq\Lambda_B$ are nonempty and disjoint, so $G=X\cup Y$, and no element of $X$ is comparable to an element of $Y$ (Lemma~\ref{rv-lem:structure}\ref{rv-it:sides}). Hence $G$ is not connected.
+
+\emph{Case 2: $X$ is low and $Y$ is not.} $Y$ contains at least $n-1\ge2$ targets of $B$. No element of $X\subseteq\Lambda_A$ is attached to a target of $B$ (Lemma~\ref{rv-lem:structure}\ref{rv-it:sides}). So these targets lie in $Y\setminus X\subseteq G$ and are comparable to no element of $X$; as there are at least two of them, Lemma~\ref{rv-lem:isolated} applies. The case where $Y$ is low and $X$ is not is symmetric.
+
+\emph{Case 3: $X=A\cup\{z\}$ and $Y=B\cup\{z'\}$, of types \textup{(E)} and \textup{(E$'$)}.} By Lemma~\ref{rv-lem:attached}\ref{rv-it:aE}, at most two targets of $A$ are attached to elements of $Y$. Hence at least $n-2\ge1$ targets of $A$ lie in $X\setminus Y$ and are comparable to no element of $Y$. By the same lemma with $A$ and $B$ exchanged, at least $n-2\ge1$ targets of $B$ lie in $Y\setminus X$; hence $|G|\ge2$, and Lemma~\ref{rv-lem:isolated} applies.
+
+\emph{Case 4: $X=A\cup\{z\}$ of type \textup{(E)} and $Y=(B\setminus\{b_j\})\cup S$ of type \textup{(H$'$)}.} By the version of Lemma~\ref{rv-lem:attached}\ref{rv-it:aE} with $A$ and $B$ exchanged, $z$ is the only element of $X$ that can be attached to a target of $B$, and it is attached to at most two of them. The set $Y$ contains the $n-1\ge3$ targets of $B\setminus\{b_j\}$. So some $b\in Y\cap B$ is not attached to $z$; then $b\in Y\setminus X$, and $b$ is comparable to no element of $X$. Also $A\subseteq X\setminus Y$, as $Y\cap A=\varnothing$; so $|G|\ge2$, and Lemma~\ref{rv-lem:isolated} applies. The case of types \textup{(H)} and \textup{(E$'$)} is symmetric.
+
+\emph{Case 5: $X=(A\setminus\{a_i\})\cup S$ of type \textup{(H)} and $Y=(B\setminus\{b_j\})\cup S'$ of type \textup{(H$'$)}.} Fix $p\ne i$. Then $a_p\in X\setminus Y$, so $a_p\in G$. The elements comparable to $a_p$ are $y_p$, the $m_{pk}$, $w_p$ and the $t_{pq}$. None of them lies in $X$, since $X$ is an antichain that contains $a_p$. The only one that can lie in $Y$ is $t_{pj}$, if $t_{pj}\in S'$. In that case $t_{pj}\notin X$, so $t_{pj}\in G$. The elements comparable to $t_{pj}$ are the elements of ${\downarrow}t_{pj}\setminus\{t_{pj}\}=\{w_p,w'_j,a_p,b_j,h\}\cup Q$. Of these, only $a_p$ lies in $X\cup Y$: $w_p\notin X$ since $p\ne i$, and $w_p\notin Y$; $w'_j\notin Y$ since $S'\subseteq T$ when $t_{pj}\in S'$, and $w'_j\notin X$; $b_j$ lies in neither; and $h$ and $Q$ meet no set of type (H) or (H$'$). Hence the component of $a_p$ in $G$ is contained in $\{a_p,t_{pj}\}$. But $G$ also contains the targets of $B\setminus\{b_j\}$, which lie outside $\{a_p,t_{pj}\}$; hence $G$ is not connected.
+
+
+The cases cover all pairs: by the remark on low sets, a non-low $X$ has type (E) or (H), and a non-low $Y$ has type (E$'$) or (H$'$). Each case exhibits elements of $G$, so $G$ is nonempty and $X\ne Y$; and since $G$ is disconnected, $X$ and $Y$ are not adjacent, by Theorem~\ref{thm:adjacency}.
+\end{proof}
+
+\begin{remark}
+Cases~1, 2, 3 and~5 of the proof of Proposition~\ref{rv-prop:nowalk} use only $n\ge3$; Case~4 is the only place where $n\ge4$ is needed. For $n\in\{2,3\}$, the sequence $A\to(A\setminus\{a_1\})\cup\{t_{11},\dots,t_{1n}\}\to B\cup\{m_E\}\to B$, with $E=\{2,3\}$ if $n=3$ and $E=\{1,2\}$ if $n=2$, is a walk of length $3$ whose middle states have types \textup{(H)} and \textup{(E$'$)}. Its first difference is connected through $a_1$, and its second through $m_E$, which lies below the retained targets of $A$ and below every top, while $t_{1j}>b_j$. (We do not determine $\diam\CP(P_n)$ for $n\le3$.)
+\end{remark}
+
+\begin{theorem}\label{rv-thm:chain}
+For every $n\ge4$, $d_{\CP(P_n)}(A,B)=4$. Hence $\diam\CP(P_n)=4$.
+\end{theorem}
+\begin{proof}
+\emph{Upper bound.} The sequence
+\[
+ A\ \to\ M_A\ \to\ \{h\}\ \to\ M_B\ \to\ B
+\]
+is a walk. The states are antichains. $A\sd M_A=A\cup M_A$ is connected, since $m_{ik}$ lies below $a_i$ and $a_k$ and the complete graph on $[n]$ is connected. $M_A\sd\{h\}=M_A\cup\{h\}$ is connected, since every element of $M_A$ lies below $h$. The last two moves are symmetric.
+
+\emph{Lower bound.} Suppose $d_{\CP}(A,B)\le3$, and let $A=V_0,V_1,\dots,V_r=B$ be a shortest path, $1\le r\le3$. Put $X=V_1$ and $Y=V_{r-1}$. Then $X\in \mathcal N[A]$, $Y\in \mathcal N[B]$, and $X=Y$ (if $r=2$) or $X$ and $Y$ are adjacent (if $r\in\{1,3\}$; for $r=1$, $X=B$ and $Y=A$). This contradicts Proposition~\ref{rv-prop:nowalk}.
+
+So $\diam\CP(P_n)\ge4$. By Theorems~\ref{rv-thm:order} and~\ref{rv-thm:upper}, $\diam\CP(P_n)\le4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rv-thm:main}]
+$P_n$ is connected by Lemma~\ref{rv-lem:structure}\ref{rv-it:conn} and has $2n^2+5n+1$ elements. Theorems~\ref{rv-thm:order} and~\ref{rv-thm:chain} give the diameters.
+\end{proof}

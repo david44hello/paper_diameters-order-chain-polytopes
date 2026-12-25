@@ -1,0 +1,180 @@
+\begin{theorem}\label{thm:chain}
+For every $k\ge1$, $\ \diam\CP(B_k)\le\lfloor3(k+1)/4\rfloor$.
+\end{theorem}
+Throughout this section, $d(X,Y)$ is the distance between two antichains $X,Y$ in the graph of $\CP(B_k)$. By Lemma~\ref{lem:split} it suffices to bound $d(A,B)$ for every split $(A,B)$ of every antichain of $B_k$. Subsections~\ref{ssec:words}--\ref{ssec:junction} construct walks by combining walks on a small number of columns, either one after the other or merged into common moves. Subsection~\ref{ssec:fullword} combines them: if $k\ge2$ and every column of $B_k$ contains an element of an antichain $U$, then for every split $(A,B)$ of $U$ there is a walk from $A$ to $B$ of length at most $\lceil k/2\rceil+1$ (Proposition~\ref{prop:fullword}). An induction on $k$, which cuts $B_k$ at a column that contains no element of $U$, completes the proof (Subsection~\ref{ssec:chainproof}).
+
+\subsection{Words and merged walks}\label{ssec:words}
+An antichain contains at most one element of each column. We describe an antichain $X$ by the \emph{word} $x_1x_2\cdots x_k$ over the alphabet $\{a,b,c,\emp\}$, where $x_i$ is the letter of the element of $X$ in the $i$-th column (the letter of $a_i$, $b_i$, $c_i$ is $a$, $b$, $c$), and $x_i=\emp$ if there is none; we then call the $i$-th column \emph{empty} in $X$. By~\eqref{eq:cross}, a word describes an antichain if and only if it has no two neighboring letters $x_ix_{i+1}$ equal to $ab$, $ac$, $ca$ or $cb$; a letter $b$ or $\emp$ may be followed by any letter. A \emph{run} of a word is a maximal set of consecutive nonempty columns. Inside a run a letter $a$ can only be followed by $a$, and $c$ only by $c$; hence the word of a run is $b^ix^j$ with $x\in\{a,c\}$ and $i,j\ge0$. In tables and displayed walks, words are set in typewriter type.
+
+The elements $a_1,\dots,a_k$ form the \emph{row} $a$, and similarly for the rows $b$ and $c$. The elements $a_i$ and $c_i$ are \emph{outer} elements, and $b_i$ is a \emph{middle} element. By Lemma~\ref{lem:pairs}, two distinct elements are comparable exactly in the following cases:
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+ \item\label{it:P1} $b_j$ and one of $a_{j-1},a_j,c_{j-1},c_j$;
+ \item\label{it:P2} $a_s$ and $c_t$ with $|s-t|\le1$.
+\end{enumerate}
+In particular, two elements of one row are incomparable, and two elements of one column are comparable. Comparability depends only on the rows of the two elements and on the difference of their column indices. Hence a translation of the column indices maps antichains to antichains, connected sets to connected sets, and walks to walks, provided that the translated elements exist. In Subsection~\ref{ssec:chainproof} we use this to regard walks in a smaller band $B_p$ as walks on any $p$ consecutive columns of $B_k$.
+
+\begin{lemma}\label{lem:colconn}
+A nonempty set $F\subseteq B_k$ is connected if and only if its columns form an interval and, for any two neighboring columns of this interval, some element of $F$ in one of them is comparable to some element of $F$ in the other.
+\end{lemma}
+\begin{proof}
+The elements of one column form a chain, and elements of columns that are not neighbors are incomparable.
+\end{proof}
+
+We often write walks as sequences of words. Let $\sigma$ exchange $a_i$ and $c_i$ for every $i$ and fix every $b_i$. By \ref{it:P1} and \ref{it:P2}, $\sigma$ preserves comparability (by Lemma~\ref{lem:pairs} it even reverses the order), so it maps walks to walks; on words it exchanges the letters $a$ and $c$.
+
+The \emph{outer trace} of a walk $W=(X_0,\dots,X_n)$ at a column $e$ is the sequence of the outer elements of $X_0,\dots,X_n$ in column $e$, written $\emp$ when there is none, after consecutive repetitions are merged. For example, if column $e$ holds $b_e$, then $c_e$, then $a_e$, then nothing, the outer trace at $e$ is $(\emp,c_e,a_e,\emp)$.
+
+A \emph{walk for} a split $(A,B)$ is a walk from $A$ to $B$. For a set $S$, the split \emph{induced} by $(A,B)$ on $S$ is $(A\cap S,B\cap S)$. The elements of $A$ are \emph{initial} and those of $B$ are \emph{final}. The reversal of a walk from $A$ to $B$ is a walk for the split $(B,A)$, in which initial and final elements are exchanged.
+
+\begin{lemma}[Merging walks]\label{lem:merge}
+Let $D_1,\dots,D_r$ be pairwise disjoint sets of elements of $B_k$, and for each $q$ let $W_q=(X^q_0,\dots,X^q_{n_q})$ be a walk whose states are subsets of $D_q$. Suppose that the moves of all these walks are partitioned into nonempty \emph{steps} $S_1,\dots,S_M$ such that each step contains at most one move of each walk and, for each $q$, the moves of $W_q$ lie in steps of increasing index. Let $Z_\alpha$ be the union of the states that the walks have reached after the steps $S_1,\dots,S_\alpha$ $(0\le\alpha\le M)$. Assume moreover that
+\begin{enumerate}
+ \item every $Z_\alpha$ is an antichain, and
+ \item for every step, the graph on its moves, in which two moves are joined when some element of the difference of one is comparable to some element of the difference of the other, is connected.
+\end{enumerate}
+Then $(Z_0,\dots,Z_M)$ is a walk from $\bigcup_qX^q_0$ to $\bigcup_qX^q_{n_q}$ of length $M=\sum_qn_q-\sum_\alpha(|S_\alpha|-1)$. If all elements of a column that occur in states of the walks lie in $D_q$, then $(Z_\alpha)$ has the same outer trace at this column as $W_q$.
+\end{lemma}
+\begin{proof}
+Since the sets $D_q$ are disjoint, $Z_{\alpha-1}\sd Z_\alpha$ is the disjoint union of the differences of the moves in $S_\alpha$. These are connected, and by~(ii) their union is connected. Each $Z_\alpha\cap D_q$ is the state that $W_q$ has reached after the steps $S_1,\dots,S_\alpha$, which gives the statement on outer traces.
+\end{proof}
+We call $(Z_\alpha)$ a \emph{merged walk}. A move $K$ is performed \emph{alone} if its step is $\{K\}$, and \emph{together with} a move $K'$ if both lie in one step; $K$ is performed \emph{just before} $K'$, and $K'$ \emph{just after} $K$, if the step of $K'$ immediately follows the step of $K$. If the walks are performed one after the other, all steps have one move and condition~(ii) holds trivially; condition~(i) then holds, for instance, when elements of different sets $D_q$ lie in columns at distance at least two.
+
+\begin{lemma}[Adding an element]\label{lem:ride}
+Let $W=(X_0,\dots,X_n)$ be a walk, and let $y$ be an element that lies in no state of $W$ and is comparable to an element of some state of $W$.
+\begin{enumerate}
+ \item If $X_0$ has no element comparable to $y$, let $\mu$ be the least index such that $X_\mu$ has one. Then $(X_0\cup\{y\},\dots,X_{\mu-1}\cup\{y\},X_\mu,\dots,X_n)$ is a walk of length $n$.
+ \item If $X_n$ has no element comparable to $y$, let $\nu$ be the largest index such that $X_{\nu-1}$ has one. Then $(X_0,\dots,X_{\nu-1},X_\nu\cup\{y\},\dots,X_n\cup\{y\})$ is a walk of length $n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Merge $W$ with the walk $(\{y\},\varnothing)$, performing its move together with move $\mu$ of $W$. The sets $X_t\cup\{y\}$ with $t<\mu$ are antichains by the choice of $\mu$. The state $X_\mu$ contains an element comparable to $y$, which is not in $X_{\mu-1}$; it lies in the difference of move $\mu$. Lemma~\ref{lem:merge} applies. (ii) follows from (i) by reversal.
+\end{proof}
+
+\subsection{Splits of one outer row}\label{ssec:comb}
+The next lemma joins the two parts $A$ and $B$ of a split of a row of outer elements $a_s,\dots,a_e$ through helpers: elements $c_t$ of every second column, which are pairwise incomparable. The walk first exchanges $A$ for the set of helpers, one component at a time, and then exchanges the helpers for $B$.
+\begin{lemma}\label{lem:comb}
+Let $s\le e$ be columns, $[s,e]=\{s,s+1,\dots,e\}$, $j=e-s+1$ and $U=\{a_s,\dots,a_e\}$. Let $T$ be either the set $\{s+1,s+3,\dots\}\cap[s,e]$ of \emph{even helper positions} (the second, fourth, \dots\ columns of the interval), provided that $j\ge2$, or the set $\{s,s+2,\dots\}\cap[s,e]$ of \emph{odd helper positions} (the first, third, \dots\ columns). Put $C=\{c_t:t\in T\}$, whose elements are the \emph{helpers}, and $m=|C|$. For every split $(A,B)$ of $U$ there is a walk from $A$ to $B$ of length $m+1$, with states in $U\cup C$, of the following form. Its first phase exchanges the components of $A\cup C$ one at a time, in any order, and ends at $C$; its second phase exchanges the components of $C\cup B$ one at a time, in any order. Thus every $c_t\in C$ lies exactly in the states after the move that exchanges its component in the first phase and before the move that exchanges its component in the second phase.
+\end{lemma}
+For even helper positions $m=\lfloor j/2\rfloor$, and the length is $\lfloor j/2\rfloor+1$; for odd ones $m=\lceil j/2\rceil$, and the length is $\lceil j/2\rceil+1$.
+\begin{proof}
+The helpers $c_t\in C$ are pairwise incomparable, and by~\ref{it:P2} the element $a_u$ is comparable to $c_t$ if and only if $|u-t|\le1$. Consecutive elements of $T$ differ by two, the least one is $s$ or $s+1$, and the largest is $e$ or $e-1$. Hence every element $a_u$ of $U$ is comparable to one or two helpers, and to two if and only if $u=t+1$ with $t,t+2\in T$. There are $m-1$ such \emph{glue} elements. So every component of $A\cup C$ contains a helper, and two consecutive helpers $c_t$, $c_{t+2}$ lie in the same component if and only if $a_{t+1}\in A$. Therefore $A\cup C$ has $m-\gamma_A$ components, where $\gamma_A$ is the number of glue elements in $A$, and $C\cup B$ has $m-\gamma_B$ components. By Proposition~\ref{prop:components}, applied to the disjoint antichains $A$ and $C$ and to $C$ and $B$, exchanging these components one at a time, in any order, gives walks from $A$ to $C$ and from $C$ to $B$. Their total length is $2m-\gamma_A-\gamma_B=m+1$, because every glue element lies in exactly one of $A$, $B$.
+\end{proof}
+\begin{corollary}\label{cor:comb}
+Let $j=e-s+1\ge1$. Every split of $\{a_s,\dots,a_e\}$ has a walk of length $\lfloor j/2\rfloor+1$ whose states contain no middle element and lie in the columns $s,\dots,e$, and in which $a_s$ is the only element of column $s$ that occurs. The same holds for $\{c_s,\dots,c_e\}$, with $c_s$.
+\end{corollary}
+\begin{proof}
+For $j=1$, exchange $a_s$ alone; for $j\ge2$, use Lemma~\ref{lem:comb} with even helper positions, none of which is $s$. In both cases the states lie in $U\cup C$, which contains no middle element. Apply $\sigma$ for the second statement.
+\end{proof}
+
+\subsection{Tame walks}\label{ssec:tame}
+From now on all walks are walks in $B_k$, so every column index that occurs is at most $k$.
+\begin{definition}\label{def:tame}
+Let $i\ge1$. A walk $W=(X_0,\dots,X_n)$ is \emph{tame at column $i$} if all its states consist of elements of the columns $\le i$, and its outer trace at column $i$ is $(\emp,h,\emp)$ for an outer element $h$ of column $i$. Then $h$ lies exactly in the states $X_\mu,\dots,X_{\nu-1}$ for some $1\le\mu<\nu\le n$; it \emph{arrives} with move $\mu$ and \emph{departs} with move $\nu$.
+\end{definition}
+Tame walks are designed for Lemma~\ref{lem:tameext}: a walk that is tame at column $i$ extends to the middle elements of the next two columns at the cost of a single move. The reversal of a tame walk is tame. The image of a tame walk under $\sigma$ is tame, and $\sigma(h)$ is the outer element of column $i$ in the other row. If the initial and final sets of $W$ consist of middle elements, $\sigma(W)$ has the same initial and final sets; then the row of $h$ can be prescribed.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Tame bases. The words of line~1 are on column $1$, and those of lines~2 and~3 on the columns $1,2$. In each line, the first word is the initial set and the last word the final set. Every move of line~1 and every first move has its difference in one column. For moves~2 and~3 of lines~2 and~3, the difference meets both columns, and the table lists a comparable pair of its elements, one in each column. By Lemma~\ref{lem:colconn}, every difference is connected.}\label{tab:bases}
+\begin{tabular}{rlll}
+\toprule
+no. & walk & move 2 & move 3\\
+\midrule
+1 & \bw{b}\ $\to$\ \bw{c}\ $\to$\ \bw{-{}} &  & \\
+2 & \bw{-{}-{}}\ $\to$\ \bw{a-{}}\ $\to$\ \bw{cc}\ $\to$\ \bw{bb} & $a_1<c_2$ & $b_2<c_1$ \\
+3 & \bw{b-{}}\ $\to$\ \bw{a-{}}\ $\to$\ \bw{cc}\ $\to$\ \bw{-{}b} & $a_1<c_2$ & $b_2<c_1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Tame bases]\label{lem:tamebase}
+For each split of $\{b_1\}$ there is a walk of length $2$ that is tame at column $1$, with states in column $1$. For each split of $\{b_1,b_2\}$ there is a walk of length $3$ that is tame at column $2$, with states in the columns $1,2$.
+\end{lemma}
+\begin{proof}
+Line~1 of Table~\ref{tab:bases} gives the first walk when $b_1$ is initial; its outer trace at column $1$ is $(\emp,c_1,\emp)$. Lines~2 and~3 give the walks for the splits $(\varnothing,\{b_1,b_2\})$ and $(\{b_1\},\{b_2\})$; their outer traces at column $2$ are $(\emp,c_2,\emp)$. All words describe antichains, and all differences are connected. The reversals of these walks cover the remaining splits.
+\end{proof}
+
+\begin{lemma}[Tame extension]\label{lem:tameext}
+Let $i\ge1$, and let $W$ be a walk from $A'$ to $B'$ that is tame at column $i$, where $A'\cup B'$ consists of middle elements. Then for every split $(A'',B'')$ of $\{b_{i+1},b_{i+2}\}$ there is a walk from $A'\cup A''$ to $B'\cup B''$ of length $\ell(W)+1$ that is tame at column $i+2$.
+\end{lemma}
+\begin{proof}
+By reversal we may assume that $b_{i+1}$ is final. Since $\sigma$ fixes $A'\cup A''$ and $B'\cup B''$, we may apply $\sigma$ to $W$, carry out the construction, and apply $\sigma$ to the result; so we may assume that the outer element of column $i$ in $W$ is $c_i$, with arrival $\mu$ and departure $\nu$. Let $V$ be the following walk on the columns $i+1,i+2$:
+\[
+ \bw{-{}-{}}\to\bw{a-{}}\to\bw{cc}\to\bw{bb}\quad\text{if $b_{i+2}$ is final},\qquad
+ \bw{-{}b}\to\bw{aa}\to\bw{c-{}}\to\bw{b-{}}\quad\text{if $b_{i+2}$ is initial}.
+\]
+Its differences are connected: $\{a_{i+1}\}$; $a_{i+1}<c_{i+1},c_{i+2}$; $b_{i+1},b_{i+2}<c_{i+1}$ and $b_{i+2}<c_{i+2}$ in the first case, and $a_{i+1},a_{i+2}<b_{i+2}$; $a_{i+1},a_{i+2}<c_{i+1}$; $b_{i+1}<c_{i+1}$ in the second. We merge $W$ and $V$: perform move $1$ of $V$ alone just before move $\mu$ of $W$, move $2$ of $V$ together with move $\mu$, and move $3$ of $V$ together with move $\nu$.
+
+We verify condition~(i) of Lemma~\ref{lem:merge}. Every element of the columns $\le i-1$, and also $b_i$, is incomparable to every element of the columns $i+1,i+2$. Column $i$ contains no outer element of $W$ other than $c_i$, and $c_i$ is comparable in these columns only to $a_{i+1}$ and $b_{i+1}$. Now $c_i$ is present exactly while $V$ is in its state $\bw{cc}$ or $\bw{c-{}}$, which contains neither. Condition~(ii): move $\mu$ of $W$ adds $c_i$, and move $2$ of $V$ removes $a_{i+1}$; move $\nu$ removes $c_i$, and move $3$ adds $b_{i+1}$; and $a_{i+1},b_{i+1}<c_i$.
+
+The merged walk has length $\ell(W)+3-2=\ell(W)+1$. If $b_{i+2}$ is final, the only outer element of column $i+2$ in the merged walk is $c_{i+2}$, present exactly in the states between moves $\mu$ and $\nu$ of $W$; if $b_{i+2}$ is initial, it is $a_{i+2}$, present only in the state after move $1$ of $V$. Hence the merged walk is tame at column $i+2$.
+\end{proof}
+
+\begin{corollary}\label{cor:tame}
+Let $i\ge1$ and $\tau(i)=\lfloor i/2\rfloor+2$. For every split of $\{b_1,\dots,b_i\}$ there is a walk of length $\tau(i)$ that is tame at column $i$, with states in the columns $1,\dots,i$, and the row of its outer element of column $i$ can be prescribed.
+\end{corollary}
+\begin{proof}
+Start from Lemma~\ref{lem:tamebase} with $i=1$ or $i=2$ and apply Lemma~\ref{lem:tameext} repeatedly; each application adds two columns and one move, and $\tau(i+2)=\tau(i)+1$. Applying $\sigma$ if necessary, we can prescribe the row.
+\end{proof}
+
+\subsection{Junctions}\label{ssec:junction}
+For columns $i<L$, Lemma~\ref{lem:junction} extends a walk on the columns $\le i$ by $a_{i+1},\dots,a_L$, and Lemma~\ref{lem:halfjunction} extends a walk on the columns $\le i-1$ by $b_i,a_{i+1},\dots,a_L$. In both lemmas, the initial and final sets of the given walk consist of middle elements.
+
+\begin{lemma}[Junction]\label{lem:junction}
+Let $i,j\ge1$ and $L=i+j$. Let $W$ be a walk from $A'$ to $B'$ such that $A'\cup B'$ consists of middle elements, every state of $W$ lies in the columns $\le i$, and some state of $W$ contains $c_i$. Then for every split $(A'',B'')$ of $\{a_{i+1},\dots,a_L\}$ there is a walk from $A'\cup A''$ to $B'\cup B''$ of length $\ell(W)+\lfloor j/2\rfloor$, with states in the columns $\le L$.
+\end{lemma}
+\begin{proof}
+By reversal we may assume that $a_{i+1}\in A''$. Let $Q$ be the walk of Corollary~\ref{cor:comb} for the split $(A'',B'')$, on the columns $i+1,\dots,L$; its length is $\lfloor j/2\rfloor+1$, its states contain no middle element, and $a_{i+1}$ is the only element of column $i+1$ that occurs. If $j\ge2$, $Q$ is the walk of Lemma~\ref{lem:comb} with even helper positions $i+2,i+4,\dots$; let $K$ be the move of its first phase that exchanges the component of $a_{i+1}$, and order the first phase so that $K$ comes last. If $j=1$, let $K$ be the only move of $Q$; then the first phase consists of $K$, and the second phase has no moves. We merge the walks as follows: perform the moves of the first phase of $Q$ before $K$; then the moves of $W$, where $K$ is performed together with the move of $W$ at which $c_i$ first appears; then the second phase of $Q$.
+
+By~\ref{it:P1} and~\ref{it:P2}, the only comparable pair formed by an element of a state of $W$ and an element of a state of $Q$ is $a_{i+1}<c_i$. The element $a_{i+1}$ is present exactly before $K$, and $c_i$ is absent then; this is condition~(i) of Lemma~\ref{lem:merge}. In the step that performs $K$ together with that move of $W$, $c_i$ is added and $a_{i+1}$ is removed; this is condition~(ii). The length is $\ell(W)+\lfloor j/2\rfloor+1-1=\ell(W)+\lfloor j/2\rfloor$.
+\end{proof}
+
+\begin{lemma}[Half junction]\label{lem:halfjunction}
+Let $i\ge2$, $j\ge1$ and $L=i+j$. Let $W$ be a walk from $A'$ to $B'$ that is tame at column $i-1$, where $A'\cup B'$ consists of middle elements. Then for every split $(A'',B'')$ of $\{b_i,a_{i+1},\dots,a_L\}$ there is a walk from $A'\cup A''$ to $B'\cup B''$ of length $\ell(W)+\lceil j/2\rceil$, with states in the columns $\le L$.
+\end{lemma}
+\begin{proof}
+By reversal we may assume that $a_{i+1}\in A''$. Let $h$, $\mu$ and $\nu$ be the outer element of column $i-1$ in $W$ and its arrival and departure.
+
+\emph{Part 1: a walk $W'$ on the columns $\le i$.} Since $\sigma(W)$ is tame at column $i-1$ and has the same initial and final sets, we may replace $W$ by $\sigma(W)$ and so assume that $h=c_{i-1}$ if $b_i$ is initial and $h=a_{i-1}$ if $b_i$ is final. If $b_i$ is initial, merge $W$ with the walk $\bw{b}\to\bw{c}\to\bw{a}\to\bw{-{}}$ on column $i$: its move~1 together with move $\mu$ of $W$, its move~2 together with move $\nu$, and its move~3 alone just after move $\nu$. If $b_i$ is final, merge $W$ with $\bw{-{}}\to\bw{c}\to\bw{a}\to\bw{b}$: its move~1 alone just before move $\mu$, its move~2 together with $\mu$, and its move~3 together with $\nu$. Each difference of these walks lies in column $i$ and is connected. Elements of the columns $\le i-2$, and $b_{i-1}$, are incomparable to column $i$, and the only outer element of column $i-1$ in $W$ is $h$, present exactly between the moves $\mu$ and $\nu$. In the first case column $i$ holds $c_i$ during this time, and $b_i$ or $a_i$ only when $h$ is absent; in the second case it holds $a_i$ during this time, and $c_i$ or $b_i$ only when $h$ is absent. By~\ref{it:P1} and~\ref{it:P2} this gives condition~(i) of Lemma~\ref{lem:merge}. Condition~(ii) holds because $b_i<c_{i-1}$ and $a_i<c_{i-1}$ in the first case, and $a_{i-1}<c_i$ and $a_{i-1}<b_i$ in the second. The merged walk $W'$ has length $\ell(W)+1$. Its states consist of elements of the columns $\le i$, and its outer trace at column $i$ is $(\emp,c_i,a_i,\emp)$ in both cases. Let $\mu'$ be the move of $W'$ at which $c_i$ is added, and $\nu'>\mu'$ the move at which $a_i$ is added.
+
+\emph{Part 2: merging $W'$ with a walk on the columns $>i$.} Let $S=\{a_{i+1},\dots,a_L\}$, and let $Q$ be the walk of Lemma~\ref{lem:comb} for the split $(A''\cap S,B''\cap S)$ of $S$, with odd helper positions $i+1,i+3,\dots$; its length is $\lceil j/2\rceil+1$. Its only helper comparable to $a_{i+1}$ is $c_{i+1}$. Let $K_1$ be the move of its first phase that exchanges the component of $c_{i+1}$, which contains $a_{i+1}$, and let $K_2$ be the move of its second phase that exchanges the component of $c_{i+1}$. Order the phases so that $K_1$ is the last move of the first phase and $K_2$ the first move of the second. We merge $W'$ and $Q$: perform the first phase before $K_1$; then the moves of $W'$, with $K_1$ together with $\mu'$ and $K_2$ together with $\nu'$; then the rest of the second phase.
+
+The states of $W'$ lie in the columns $\le i$, and those of $Q$ in the columns $\ge i+1$, where column $i+1$ holds only $a_{i+1}$ or $c_{i+1}$. Since $b_i$ is incomparable to column $i+1$, the only comparable pairs between the two walks are $a_{i+1}<c_i$ and $a_i<c_{i+1}$. The element $a_{i+1}$ is present exactly before $K_1$, that is, before $c_i$ first arrives. The element $c_{i+1}$ is present exactly between $K_1$ and $K_2$, that is, between the arrivals of $c_i$ and of $a_i$, when $a_i$ is absent. This is condition~(i). Condition~(ii) holds because the joint steps add $c_i$ and remove $a_{i+1}$, and add $a_i$ and remove $c_{i+1}$. The length is $\ell(W)+1+\lceil j/2\rceil+1-2=\ell(W)+\lceil j/2\rceil$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{Antichains without empty columns}\label{ssec:fullword}
+\begin{proposition}\label{prop:fullword}
+Let $L\ge2$, and let $U$ be an antichain of $B_L$ without empty columns; its word is $b^ix^j$ with $x\in\{a,c\}$, $i,j\ge0$ and $i+j=L$ (Subsection~\ref{ssec:words}). Every split of $U$ has a walk of length at most $\lceil L/2\rceil+1$ if $i\ge1$, and at most $\lfloor L/2\rfloor+1$ if $i=0$.
+\end{proposition}
+\begin{proof}
+By $\sigma$ we may assume $x=a$. Let $(A,B)$ be a split of $U$.
+
+If $i=0$, use Corollary~\ref{cor:comb}.
+
+If $i$ is odd, take a walk $W$ for the split induced by $(A,B)$ on $\{b_1,\dots,b_i\}$ that is tame at column $i$, of length $\tau(i)=(i+3)/2$, whose outer element of column $i$ is $c_i$ (Corollary~\ref{cor:tame}). If $j=0$, $W$ is the required walk. If $j\ge1$, Lemma~\ref{lem:junction} gives a walk of length $(i+3)/2+\lfloor j/2\rfloor$, which is $\lceil L/2\rceil+1$.
+
+If $i\ge2$ is even, take a walk $W$ for the split induced by $(A,B)$ on $\{b_1,\dots,b_{i-1}\}$ that is tame at column $i-1$, of length $\tau(i-1)=i/2+1$. If $j\ge1$, Lemma~\ref{lem:halfjunction} gives a walk of length $i/2+1+\lceil j/2\rceil=\lceil L/2\rceil+1$. If $j=0$, then $b_i$ is comparable to the outer element of column $i-1$ in $W$, and to no element of the first and last states of $W$, which consist of middle elements; hence Lemma~\ref{lem:ride}, part~(i) if $b_i\in A$ and part~(ii) if $b_i\in B$, adds $b_i$ to $W$ and gives the required walk, of length $i/2+1=L/2+1$.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref*{thm:chain} and~\ref*{thm:main}}\label{ssec:chainproof}
+Put $g(k)=\lfloor3(k+1)/4\rfloor$ for $k\ge0$; thus $g(0)=0$ and $g(1)=1$. Let $B_0$ be the empty poset. The factor $3/4$ is what the induction loses, as the following example shows. Let $k=4m+3$, and let $U$ consist of the middle elements $b_i$ with $i\not\equiv0\pmod4$. The induction cuts $B_k$ at the $m$ empty columns into $m+1$ blocks of three full columns, and Proposition~\ref{prop:fullword} bounds each block by $\lceil3/2\rceil+1=3$ moves, so the bound obtained is $3(m+1)=g(k)$. The proof of the exact value $\diam\CP(B_k)=\lfloor2k/3\rfloor+1$ in~\cite{Goel26} avoids this loss.
+\begin{lemma}\label{lem:arith}
+The function $g$ has the following properties.
+\begin{enumerate}
+ \item For all integers $p,q\ge0$, $g(p)+g(q)\le g(p+q+1)$.
+ \item For every $k\ge2$, $\lceil k/2\rceil+1\le g(k)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Since $\lfloor x\rfloor+\lfloor y\rfloor\le\lfloor x+y\rfloor$, we have $\lfloor3(p+1)/4\rfloor+\lfloor3(q+1)/4\rfloor\le\lfloor3(p+q+2)/4\rfloor$.
+(ii) For $k=2,3,4,5$ both sides equal $2,3,3,4$. For $k\ge6$, $g(k)\ge3k/4\ge(k+3)/2\ge\lceil k/2\rceil+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+We show by strong induction on $k\ge0$ that every split $(A,B)$ of every antichain $U$ of $B_k$ has a walk of length at most $g(k)$; by Lemma~\ref{lem:split} and Theorem~\ref{thm:adjacency}, this proves the theorem. For $k\le1$ we have $|U|\le1$: if $U=\varnothing$, the walk $(\varnothing)$ has length $0$, and if $U=\{u\}$, then $k=1$ and exchanging $u$ gives a walk of length $1=g(1)$. Let $k\ge2$.
+
+If $U$ has no empty column, its word is $b^ix^j$. By Proposition~\ref{prop:fullword} and Lemma~\ref{lem:arith}(ii), there is a walk of length at most $\lceil k/2\rceil+1\le g(k)$.
+
+Otherwise let $e$ be an empty column of $U$. The columns $1,\dots,e-1$ and $e+1,\dots,k$ induce copies of $B_{e-1}$ and $B_{k-e}$; by translation, a walk in one of them is a walk in $B_k$. By induction, the splits induced by $(A,B)$ on these copies have walks of lengths at most $g(e-1)$ and $g(k-e)$. Elements of the two copies lie in columns at distance at least two, so they are incomparable, and performing one walk after the other gives a walk for $(A,B)$. By Lemma~\ref{lem:arith}(i), its length is at most $g(e-1)+g(k-e)\le g(k)$.
+\end{proof}

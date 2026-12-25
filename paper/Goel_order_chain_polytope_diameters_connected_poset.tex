@@ -1,0 +1,254 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{enumitem,booktabs,needspace,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\UrlBreaks}{\do\/}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\OP}{\mathcal O}
+\newcommand{\CP}{\mathcal C}
+\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\Iso}{\mathrm{Iso}}
+\newcommand{\bw}[1]{\mbox{\texttt{#1}}}
+\newcommand{\emp}{\mbox{\texttt{-}}}
+\DeclareMathOperator{\diam}{diam}
+\setlist[enumerate]{leftmargin=*,label=\textup{(\roman*)}}
+\emergencystretch=2em
+\raggedbottom
+\hypersetup{pdftitle={Diameters of the order and chain polytopes of a connected poset},pdfauthor={Dave Goel},pdfkeywords={order polytope, chain polytope, finite poset, graph of a polytope, diameter}}
+\title[Diameters of order and chain polytopes]{Diameters of the order and chain polytopes of a connected poset}
+\author{Dave Goel}
+\email{david44hello@gmail.com}
+\subjclass[2020]{Primary 52B05; Secondary 06A07, 05C12}
+\keywords{order polytope, chain polytope, finite poset, graph of a polytope, diameter}
+\date{}
+\dedicatory{\normalfont\footnotesize \href{https://doi.org/10.5281/zenodo.23716603}{October 28, 2026}\textsuperscript{\normalfont 1}\;\textperiodcentered\;\href{https://mathpreprints.org/RZACO.VZPUW}{mathpreprints.org/RZACO.VZPUW}}
+\begin{document}
+\begin{abstract}
+For a finite poset $P$, Stanley's order polytope $\OP(P)$ and chain polytope $\CP(P)$ have the same number of vertices and, by a theorem of Hibi, Li, Sahara and Shikama, the same number of edges. On disconnected posets the diameters of their graphs can differ by any amount, since both diameters add over disjoint unions and already differ on small examples, but on connected posets a computer search of Lee found no difference larger than $1$. We show that on connected posets, too, the two diameters can be far apart. For every $k\ge1$ we describe a connected poset $B_k$ with $3k$ elements whose order polytope has graph diameter $k$ and whose chain polytope has graph diameter at most $\lfloor3(k+1)/4\rfloor$; hence the first diameter can exceed the second by any amount. For every $n\ge4$ we construct a connected poset $P_n$ with $2n^2+5n+1$ elements whose order polytope has graph diameter $2$ and whose chain polytope has graph diameter $4$. Finally, for every finite poset $P$, if the graph of $\OP(P)$ has diameter at most $2$, then the graph of $\CP(P)$ has diameter at most $4$; so $2$ is the largest possible difference when the order polytope has graph diameter $2$.\,\footnotemark[2]
+\end{abstract}
+\maketitle
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_diameters-order-chain-polytopes/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt]\raggedright
+\item \textbf{2026-10-28, 21:27 UTC} --- v1.50: \href{https://doi.org/10.5281/zenodo.23716603}{doi:10.5281/zenodo.23716603} (latest \href{https://doi.org/10.5281/zenodo.23716602}{23716602}) $\cdot$ \href{https://hexagonmath.org/2611.00523}{Hexagon 2611.00523}
+\item \textbf{2026-11-05, 03:25 UTC} --- v2.10: \href{https://doi.org/10.5281/zenodo.23968824}{doi:10.5281/zenodo.23968824}
+\item \textbf{2026-12-26, 00:15 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25643139}{doi:10.5281/zenodo.25643139} $\cdot$ \href{https://github.com/david44hello/paper_diameters-order-chain-polytopes/tree/v3}{GitHub v3}
+\end{itemize}\vspace{-0.4\baselineskip}}
+\footnotetext[2]{\raggedright Lean~4 source: {\scriptsize\mathchardef\UrlBigBreakPenalty=10000\url{https://github.com/david44hello/paper_diameters-order-chain-polytopes/tree/main/lean}}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+Let $P$ be a finite poset. An \emph{ideal} of $P$ is a subset that contains, with each of its elements, every smaller element; two distinct elements are \emph{comparable} if one is smaller than the other, and \emph{incomparable} otherwise; an \emph{antichain} is a set of pairwise incomparable elements. The poset $P$ is \emph{connected} if it is nonempty and its comparability graph, in which two elements are joined when they are comparable, is connected. Stanley~\cite{Sta86} associated two polytopes with $P$: the \emph{order polytope} $\OP(P)$, whose vertices are the indicator vectors of the ideals\footnote{Stanley uses filters (up-sets); the map $\xi\mapsto\mathbf 1-\xi$ of $\mathbb R^P$, where $\mathbf 1$ is the all-ones vector, carries Stanley's order polytope onto the one used here, so the two graphs are isomorphic.}, and the \emph{chain polytope} $\CP(P)$, whose vertices are the indicator vectors of the antichains. The \emph{graph} of a polytope has the vertices of the polytope as its vertices and the edges of the polytope as its edges. We call the diameters $\diam\OP(P)$ and $\diam\CP(P)$ of the graphs of $\OP(P)$ and $\CP(P)$ the \emph{order diameter} and the \emph{chain diameter} of $P$. The two polytopes have the same number of vertices (an ideal is determined by the antichain of its maximal elements~\cite{Sta86}), and Hibi, Li, Sahara and Shikama~\cite{HLSS17} proved that their graphs have the same number of edges. Lee~\cite{Lee26} refined this edge theorem and compared further invariants of the two graphs, among them the diameter.
+
+Both diameters are additive over disjoint unions of posets, since $\OP(P\sqcup Q)=\OP(P)\times\OP(Q)$ and $\CP(P\sqcup Q)=\CP(P)\times\CP(Q)$, and the graph of a product of polytopes is the Cartesian product of their graphs, in which distances add. Disjoint unions of copies of Lee's small connected posets on which the two diameters differ by $1$, in either direction, therefore give posets with many components on which they differ by any amount \cite[Example~5]{Lee26}. Joining the components by a new least element does not keep such a difference: Lee showed that both diameters are at most $2$ for every poset with a least or a greatest element \cite[Proposition~26]{Lee26}. Indeed, if $P'$ is $P$ with a new least element $\hat0$ adjoined, then every nonempty ideal of $P'$ contains $\hat0$, so $\OP(P')$ is a pyramid over a copy of $\OP(P)$, with apex the indicator vector $0$ of the empty ideal; and $\{\hat0\}$ is the only antichain of $P'$ that contains $\hat0$, so $\CP(P')$ is a pyramid over a copy of $\CP(P)$, with apex the indicator vector of $\{\hat0\}$. The apex of a pyramid is adjacent to every other vertex, so both diameters of $P'$ are at most $2$.
+
+The question is therefore how far apart the two diameters can be on a connected poset. On connected posets Lee reports a computer search that found no difference larger than $1$, and states the following conjecture.
+
+\begin{conjecture}[{Lee \cite[Conjecture~29]{Lee26}}]\label{conj:lee}
+For every connected finite poset $P$,
+\[
+ \lvert\diam\OP(P)-\diam\CP(P)\rvert\le1.
+\]
+\end{conjecture}
+
+Versions~2 and~3 of~\cite{Lee26} withdraw the conjecture; version~3 cites an earlier version of~\cite{Goel26}, the expanded version of this paper.
+
+We show that both inequalities $\diam\OP(P)-\diam\CP(P)\le1$ and $\diam\CP(P)-\diam\OP(P)\le1$ fail on connected posets, and that no constant can replace~$1$ in the first one. For a connected poset $P$ that is not a chain, both diameters lie between $2$ and the width $w(P)$ \cite[Corollary~25]{Lee26}, where $w(P)$ is the largest size of an antichain; hence they differ by at most $w(P)-2$. Our first family shows that the difference can grow linearly with the width.
+
+\needspace{6\baselineskip}
+\medskip\noindent\textbf{Results} (see also Table~\ref{tab:results})\textbf{.}
+\begin{itemize}[leftmargin=*]
+ \item The diameter of the graph of $\OP(P)$ can exceed that of $\CP(P)$ by any amount on connected posets: the bands $B_k$ of Definition~\ref{def:band} and Theorem~\ref{thm:main}. This disproves Conjecture~\ref{conj:lee}.
+ \item The diameter of the graph of $\CP(P)$ can exceed that of $\OP(P)$ by $2$ on connected posets: the posets $P_n$, $n\ge4$, of Definition~\ref{rv-def:P} and Theorem~\ref{rv-thm:main}. This disproves Conjecture~\ref{conj:lee} in the other direction; the examples of \cite[Example~5]{Lee26} reach a difference of $1$.
+ \item If $\diam\OP(P)\le2$, then $\diam\CP(P)\le4$, for every finite poset $P$ (Theorem~\ref{rv-thm:upper}). Unlike the bound $\diam\CP(P)\le w(P)$ \cite[Proposition~24]{Lee26}, this bound does not depend on the width.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\caption{Results of this paper and the best results before it.}\label{tab:results}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}}
+\toprule
+New result & Best result before this paper\\
+\midrule
+$\diam\OP(P)-\diam\CP(P)$ is unbounded on connected posets (Theorem~\ref{thm:main}) & no difference above $1$ in Lee's computer search; at most $w(P)-2$ if $P$ is not a chain (by \cite[Corollary~25]{Lee26})\\\addlinespace
+$\diam\CP(P)-\diam\OP(P)=2$ for the connected posets $P=P_n$, $n\ge4$ (Theorem~\ref{rv-thm:main}) & difference $1$ \cite[Example~5]{Lee26}\\\addlinespace
+$\diam\OP(P)\le2$ implies $\diam\CP(P)\le4$ (Theorem~\ref{rv-thm:upper}) & $\diam\CP(P)\le w(P)$ \cite[Proposition~24]{Lee26}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{definition}\label{def:band}
+For $k\ge1$ the \emph{band} $B_k$ is the poset on the $3k$ elements $a_i,b_i,c_i$ $(1\le i\le k)$ whose order is generated by the relations
+\[
+ a_i<b_i<c_i\quad(1\le i\le k),\qquad a_i<b_{i+1}<c_i\quad(1\le i\le k-1).
+\]
+\end{definition}
+With the product order of $\mathbb Z^2$, the $3k$ points $a_i=(i,-i)$, $b_i=(i,1-i)$, $c_i=(i+1,1-i)$ $(1\le i\le k)$ induce a subposet of $\mathbb Z^2$ isomorphic to $B_k$ (compare the coordinates with Lemma~\ref{lem:pairs}). These points lie on three neighboring antidiagonals; Figure~\ref{fig:band} shows this picture for $k=5$, rotated by $45^\circ$. The band is connected and has width $k$ (Lemma~\ref{lem:pairs}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=1.05cm,every node/.style={font=\footnotesize}]
+ \foreach \i in {1,...,5} {
+   \node[circle,fill,inner sep=1.4pt,label=below:{$a_{\i}$}] (a\i) at (2*\i,0) {};
+   \node[circle,fill,inner sep=1.4pt,label=above:{$c_{\i}$}] (c\i) at (2*\i,2) {};
+   \node[circle,fill,inner sep=1.4pt,label={[label distance=2.2mm,inner sep=0.5pt]left:{$b_{\i}$}}] (b\i) at (2*\i-1,1) {};
+ }
+ \foreach \i in {1,...,5} { \draw (a\i)--(b\i)--(c\i); }
+ \foreach \i/\j in {1/2,2/3,3/4,4/5} { \draw (a\i)--(b\j)--(c\i); }
+\end{tikzpicture}
+\caption{The Hasse diagram of the band $B_5$.}\label{fig:band}
+\end{figure}
+
+\needspace{8\baselineskip}
+\begin{theorem}\label{thm:main}
+For every $k\ge1$ the band $B_k$ is a connected poset with $3k$ elements, and
+\begin{enumerate}
+ \item $\diam\OP(B_k)=k$;
+ \item $\diam\CP(B_k)\le\lfloor3(k+1)/4\rfloor$.
+\end{enumerate}
+Consequently \[\diam\OP(B_k)-\diam\CP(B_k)\ge\lceil(k-3)/4\rceil,\] which tends to infinity with $k$. In particular $B_8$, with $24$ elements, is a counterexample to Conjecture~\ref{conj:lee}.
+\end{theorem}
+Part~(i) rests on the signed count of the elements $b_i$ that an ideal contains, each $b_i$ counted with the sign $(-1)^i$; this count changes by at most one along every edge of the graph of $\OP(B_k)$ (Section~\ref{sec:order}). For part~(ii) we reduce to pairs of disjoint antichains whose union is an antichain $U$, build explicit walks in the graph of $\CP(B_k)$ when every column $\{a_i,b_i,c_i\}$ contains an element of $U$, and use induction on $k$, cutting $B_k$ at a column that contains no element of $U$ (Section~\ref{sec:chain}). The weaker bound~(ii) suffices here and has a shorter proof. The expanded version~\cite{Goel26} of this paper sharpens~(ii) to $\diam\CP(B_k)=\lfloor2k/3\rfloor+1$; hence $B_7$, with diameters $7$ and $5$, is also a counterexample.
+
+For the other direction we construct, in Section~\ref{rv-sec:construction}, a second family of connected posets.
+
+\begin{theorem}\label{rv-thm:main}
+For every $n\ge4$, the poset $P_n$ of Definition~\ref{rv-def:P} is connected, has $2n^2+5n+1$ elements, and
+\[
+ \diam\OP(P_n)=2,\qquad \diam\CP(P_n)=4.
+\]
+In particular $P_4$ is a connected poset with $53$ elements and $\diam\CP(P_4)-\diam\OP(P_4)=2$.
+\end{theorem}
+
+The upper bound $\diam\CP(P_n)\le4$ is a special case of the following theorem.
+
+\begin{theorem}\label{rv-thm:upper}
+Let $P$ be a finite poset with $\diam\OP(P)\le2$. Then $\diam\CP(P)\le4$.
+\end{theorem}
+
+Theorems~\ref{rv-thm:main} and~\ref{rv-thm:upper} together show that the largest value of $\diam\CP(P)-\diam\OP(P)$ over posets $P$ with $\diam\OP(P)=2$ is exactly $2$.
+
+Section~\ref{sec:prelim} collects the tools used for both families. Sections~\ref{sec:order} and~\ref{sec:chain} prove Theorem~\ref{thm:main}. Section~\ref{rv-sec:upper} proves Theorem~\ref{rv-thm:upper}, and Section~\ref{rv-sec:construction} defines $P_n$ and proves Theorem~\ref{rv-thm:main}. Section~\ref{sec:questions} states two open questions. An expanded version of this paper, with further results, is posted on Zenodo~\cite{Goel26}.
+
+\section{Preliminaries}\label{sec:prelim}
+A subset $D$ of $P$ is \emph{connected} if it is not empty and the comparability graph of $P$ induces a connected graph on $D$; it is \emph{convex} if $x<y<z$ and $x,z\in D$ imply $y\in D$. The \emph{components} of a set are its maximal connected subsets. We identify each vertex of $\OP(P)$ with the corresponding ideal and each vertex of $\CP(P)$ with the corresponding antichain. We write $X\subset Y$ for proper inclusion, $X\sd Y$ for the symmetric difference, and $d_{\OP(P)}$ and $d_{\CP(P)}$, or briefly $d_\OP$ and $d_\CP$, for the distances in the graphs of $\OP(P)$ and $\CP(P)$. We write ${\downarrow}S$ and ${\uparrow}S$ for the sets of elements below or equal to, respectively above or equal to, some element of a set $S\subseteq P$, and ${\downarrow}p={\downarrow}\{p\}$, ${\uparrow}p={\uparrow}\{p\}$.
+
+\begin{theorem}[{Ikebe and Tamura \cite{IT95}, Hibi and Li \cite{HL19}; for antichains Chv\'atal \cite{Chv75}; see \cite[Theorem~4]{Lee26}}]\label{thm:adjacency}
+Two ideals $I\ne J$ of $P$ are adjacent in the graph of $\OP(P)$ if and only if they are nested ($I\subset J$ or $J\subset I$) and $I\sd J$ is connected.
+Two antichains $A\ne B$ of $P$ are adjacent in the graph of $\CP(P)$ if and only if $A\sd B$ is connected.
+\end{theorem}
+The polytope $\CP(P)$ is the stable set polytope of the comparability graph of $P$~\cite{Sta86}; so the second part of Theorem~\ref{thm:adjacency} is Chv\'atal's adjacency criterion for stable set polytopes.
+
+A \emph{walk} from $X_0$ to $X_n$ is a sequence $W=(X_0,\dots,X_n)$ of antichains of $P$, its \emph{states}, in which every \emph{difference} $X_{t-1}\sd X_t$ is connected; its \emph{length} is $\ell(W)=n$. The $t$-th \emph{move} of $W$ replaces $X_{t-1}$ by $X_t$; its difference is $X_{t-1}\sd X_t$, and we say that the move \emph{exchanges} this set. By Theorem~\ref{thm:adjacency}, consecutive states of a walk are adjacent in the graph of $\CP(P)$, so $d_\CP(X_0,X_n)\le\ell(W)$. The \emph{reversal} $(X_n,\dots,X_0)$ of a walk is a walk.
+
+\begin{lemma}[Components]\label{rv-lem:components}
+Let $J\subseteq I$ be ideals of $P$, and let $C$ be a union of components of $I\setminus J$. Then $J\cup C$ and $I\setminus C$ are ideals.
+\end{lemma}
+\begin{proof}
+Let $z\in C$ and $z'<z$. Then $z'\in I$. If $z'\notin J$, then $z'\in I\setminus J$ is comparable to $z$, so it lies in the component of $z$, and $z'\in C$. Hence $J\cup C$ is an ideal. Now let $z\in I\setminus C$ and $z'<z$, and suppose $z'\in C$. Then $z'\notin J$, so $z\notin J$; thus $z\in I\setminus J$ is comparable to $z'$, so $z$ lies in the component of $z'$, which is contained in $C$; hence $z\in C$, a contradiction. Hence $I\setminus C$ is an ideal.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition~24]{Lee26}}]\label{prop:components}
+The distance between two ideals $I,J$ in the graph of $\OP(P)$ is at most the number of components of $I\sd J$. For two antichains $A,B$, exchanging the components of $A\sd B$ one at a time, in any order, gives a walk from $A$ to $B$; hence their distance in the graph of $\CP(P)$ is at most the number of components of $A\sd B$. Consequently both diameters are at most $w(P)$.
+\end{proposition}
+\begin{proof}
+No element of $I\setminus J$ is comparable to an element of $J\setminus I$, since $I$ and $J$ are ideals; so the components of $I\sd J$ are those of $I\setminus J$ and those of $J\setminus I$. Removing the components of $I\setminus J$ from $I$ one at a time, and then adding those of $J\setminus I$ one at a time, gives ideals by Lemma~\ref{rv-lem:components} (applied to $I\cap J\subseteq I$ and to $I\cap J\subseteq J$), and consecutive ideals are nested with a connected difference. For the chain polytope, let $Q$ be a union of components of $A\sd B$. Let $x\in A\setminus Q$ and $y\in B\cap Q$. If $x\in B$, then $x$ and $y$ lie in the antichain $B$; otherwise $x$ and $y$ lie in different components of $A\sd B$. In both cases they are incomparable. Hence $A\sd Q=(A\setminus Q)\cup(B\cap Q)$ is an antichain. When the components are exchanged one at a time, $Q$ grows by one component at each step, so consecutive antichains $A\sd Q$ differ by one component, which is connected. Finally, elements of different components are incomparable, so one element from each component gives an antichain, and the number of components is at most $w(P)$.
+\end{proof}
+For the chain polytope, the bound $\diam\CP(P)\le w(P)$ is also a special case of~\cite[Proposition~16]{ABBLS21}.
+
+A pair $(A,B)$ of disjoint sets whose union $U$ is an antichain is a \emph{split} of $U$. The following lemma shows that the chain diameter is attained at a split.
+
+\begin{lemma}[Splits]\label{lem:split}
+Let $X,Y$ be antichains of a finite poset $P$. There are disjoint antichains $A\subseteq X$ and $B\subseteq Y$ such that $A\cup B$ is an antichain and $d_{\CP(P)}(X,Y)\le d_{\CP(P)}(A,B)$. Consequently $\diam\CP(P)$ is the largest distance $d_{\CP(P)}(A,B)$ over all splits $(A,B)$ of antichains of $P$.
+\end{lemma}
+\begin{proof}
+Write $d=d_{\CP(P)}$. For a set $S$ of elements let $N(S)$ be its open neighborhood in the comparability graph, that is, the set of elements that are comparable to some element of $S$ (comparable elements are distinct). For antichains $R,S$ put $\pi_R(S)=S\cup(R\setminus N(S))$; this is an antichain. We first show that if $S,S'$ are adjacent antichains, then $\pi_R(S)$ and $\pi_R(S')$ are equal or adjacent. Let $F=S\sd S'$, which is connected by Theorem~\ref{thm:adjacency}, and $F'=\pi_R(S)\sd\pi_R(S')$.
+
+Let $x\in F'\setminus F$. Since $x\notin F=S\sd S'$, either $x\in S\cap S'$ or $x\notin S\cup S'$; elements of $S\cap S'$ lie in both images, so $x\notin S\cup S'$. Then $x$ lies in $\pi_R(S)$ exactly when $x\in R\setminus N(S)$, and likewise for $S'$; as $x$ lies in exactly one of the two images, $x\in R$, and $x$ lies in exactly one of $N(S)$, $N(S')$, say in $N(S)$. So $x$ is comparable to some $z\in S$, and $z\notin S'$, since $x\notin N(S')$. Hence every element of $F'\setminus F$ is comparable to an element of $F$.
+
+Let $x\in F$, say $x\in S\setminus S'$, so that $x\in\pi_R(S)$. If $|F|\ge2$, the connected set $F$ contains an element $y$ comparable to $x$. Since $S$ is an antichain, $y\in S'\setminus S$; hence $x\in N(S')$ and $x\notin\pi_R(S')$. Thus $F\subseteq F'$, and $F'$ is connected. If $F=\{x\}$ and $x\notin R$, then again $x\notin\pi_R(S')$, so $F\subseteq F'$ and $F'$ is connected. If $F=\{x\}$ and $x\in R$, then $x\notin N(S')$, because $S'\cup\{x\}=S$ is an antichain; so $x\in\pi_R(S')$. Moreover no element of the antichain $R$ is comparable to $x$, so $F'\setminus F$ is empty and $\pi_R(S)=\pi_R(S')$. With Theorem~\ref{thm:adjacency} this proves the claim, and consequently $d(\pi_R(S),\pi_R(S'))\le d(S,S')$ for all antichains $S,S'$.
+
+Now let $K=X\cap Y$, $X_1=X\setminus K$, $Y_1=Y\setminus K$, $R=X_1\cap N(Y_1)$, $A=X_1\setminus R$ and $B=Y_1$. Since $X$ and $Y$ are antichains, $\pi_K(X_1)=X$ and $\pi_K(Y_1)=Y$; hence $d(X,Y)\le d(X_1,Y_1)$. Since $R\subseteq X_1$ and $R\subseteq N(Y_1)$, we have $\pi_R(A)=X_1$ and $\pi_R(B)=B=Y_1$; hence $d(X_1,Y_1)\le d(A,B)$. Finally $A\subseteq X$ and $B\subseteq Y$ are disjoint, and no element of $A$ is comparable to an element of $B$; hence $A\cup B$ is an antichain.
+\end{proof}
+
+\section{The band and its order polytope}\label{sec:band}\label{sec:order}
+The order diameter of the band is found with a potential function. Two elements of $B_k$ whose columns are two or more apart are incomparable (Lemma~\ref{lem:pairs}), so a connected convex set meets the middle elements $b_i$ in an interval of indices (Lemma~\ref{lem:interval}). Along an edge of the graph of $\OP(B_k)$ an ideal gains or loses such a set (Theorem~\ref{thm:adjacency}; the difference of two nested ideals is convex), so the alternating count of the elements $b_i$ in an ideal changes by at most one per step, and two ideals whose counts differ by $k$ are at least $k$ steps apart; the width of $B_k$ gives the matching upper bound.
+
+\begin{lemma}\label{lem:pairs}
+In $B_k$ the comparable pairs are exactly
+\[
+ a_i<b_i,\ b_{i+1};\qquad b_i<c_{i-1},\ c_i;\qquad a_i<c_{i-1},\ c_i,\ c_{i+1},
+\]
+where terms with indices outside $\{1,\dots,k\}$ are omitted. In particular two elements whose indices differ by two or more are incomparable, the sets $\{a_1,\dots,a_k\}$, $\{b_1,\dots,b_k\}$, $\{c_1,\dots,c_k\}$ are antichains, $B_k$ is connected, and $w(B_k)=k$.
+\end{lemma}
+\begin{proof}
+The first two groups are the relations of Definition~\ref{def:band}. The elements above $a_i$ are $b_i,b_{i+1}$ and what lies above them, namely $c_{i-1},c_i$ and $c_i,c_{i+1}$. No element lies above a $c_j$ or below an $a_j$. The comparabilities $a_i<b_i<c_i$ and $a_i<c_{i+1}$ connect all elements. The $k$ chains $a_i<b_i<c_i$ cover $B_k$, and the $a_i$ form an antichain.
+\end{proof}
+We call $\{a_i,b_i,c_i\}$ the $i$-th \emph{column}; it is a chain. By Lemma~\ref{lem:pairs} the comparable pairs between two different columns $s<t$ exist only for $t=s+1$, and they are the four pairs
+\begin{equation}\label{eq:cross}
+ a_s<b_{s+1},\qquad a_s<c_{s+1},\qquad a_{s+1}<c_s,\qquad b_{s+1}<c_s .
+\end{equation}
+
+\begin{lemma}[Interval lemma]\label{lem:interval}
+Let $D$ be a connected convex subset of $B_k$. Then $\{i:b_i\in D\}$ is empty or an interval of integers.
+\end{lemma}
+\begin{proof}
+Let $b_l,b_r\in D$ and $l<j<r$, and suppose $b_j\notin D$. Partition $B_k\setminus\{b_j\}$ into
+\[
+ L_j=\{a_i,b_i,c_i:i<j\},\qquad R_j=\{a_i,c_i:i\ge j\}\cup\{b_i:i>j\}.
+\]
+By Lemma~\ref{lem:pairs} the only comparable pairs with one element in $L_j$ and one in $R_j$ are $a_{j-1}<c_j$ and $a_j<c_{j-1}$, and in both of them $b_j$ lies strictly between the two elements. A path in $D$ from $b_l\in L_j$ to $b_r\in R_j$ avoids $b_j$, so it uses one of these two pairs; then both of its elements are in $D$, and convexity puts $b_j$ into $D$, a contradiction.
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{theorem}\label{thm:order}
+For every $k\ge1$, $\ \diam\OP(B_k)=k$.
+\end{theorem}
+\begin{proof}
+For an ideal $I$ put $\Phi(I)=\sum_{i=1}^k(-1)^i\,[\,b_i\in I\,]$, where $[\,b_i\in I\,]$ is $1$ if $b_i\in I$ and $0$ otherwise. Let $I\subset J$ be adjacent ideals, so that $D=J\setminus I$ is connected (Theorem~\ref{thm:adjacency}). The set $D$ is convex: if $x<y<z$ with $x,z\in D$, then $y\in J$, and $y\in I$ would give $x\in I$. By Lemma~\ref{lem:interval}, $\Phi(J)-\Phi(I)$ is an alternating sum over an interval of indices, so it is $-1$, $0$ or $1$. Hence $d_\OP(I,J)\ge|\Phi(I)-\Phi(J)|$ for all ideals $I,J$. Let $I_0$ consist of all $a_i$ and the $b_i$ with $i$ even, and $I_1$ of all $a_i$ and the $b_i$ with $i$ odd. Both are ideals, because below $b_i$ there are only $a_{i-1}$ and $a_i$, and $\Phi(I_0)-\Phi(I_1)=\lfloor k/2\rfloor+\lceil k/2\rceil=k$. Hence $\diam\OP(B_k)\ge k$. The reverse inequality is Proposition~\ref{prop:components}, since $w(B_k)=k$.
+\end{proof}
+
+\section{The chain polytope of the band}\label{sec:chain}
+\input{sec_chain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The band has $3k$ elements and is connected by Lemma~\ref{lem:pairs}. Theorems~\ref{thm:order} and~\ref{thm:chain} give~(i) and~(ii). Hence $\diam\OP(B_k)-\diam\CP(B_k)\ge k-\lfloor3(k+1)/4\rfloor=\lceil(k-3)/4\rceil$, since $k-\lfloor y\rfloor=\lceil k-y\rceil$ for every integer $k$ and real $y$. For $k=8$ this is $2$.
+\end{proof}
+
+\input{sec_reverse}
+
+\needspace{6\baselineskip}\section{Questions}\label{sec:questions}
+\begin{question}\label{q:unbounded}
+Is $\diam\CP(P)-\diam\OP(P)$ bounded on connected finite posets $P$?
+\end{question}
+A connected poset $P$ with $\diam\CP(P)-\diam\OP(P)\ge3$ must have $\diam\OP(P)\ge3$. Indeed, if $\diam\OP(P)\le1$, then any two ideals are nested; two incomparable elements $p,q$ would give the non-nested ideals ${\downarrow}p$ and ${\downarrow}q$, so $P$ is a chain, its antichains are $\varnothing$ and the singletons, and $\diam\CP(P)=1$. If $\diam\OP(P)=2$, Theorem~\ref{rv-thm:upper} applies.
+\begin{question}
+Is the supremum of $\diam\OP(P)/{\diam\CP(P)}$ over connected finite posets $P$ finite? Theorem~\ref{thm:main} shows that it is at least $4/3$, and~\cite{Goel26} that it is at least $3/2$.
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models and supervised by the author. The models were
+Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{ABBLS21}
+\bibitem[ABBLS21]{ABBLS21} F.~Aliniaeifard, C.~Benedetti, N.~Bergeron, S.~X.~Li and F.~Saliola, Stable set polytopes and their 1-skeleta, arXiv:1804.00360v3, 2021.
+\bibitem[Chv75]{Chv75} V.~Chv\'atal, On certain polytopes associated with graphs, \emph{J. Combin. Theory Ser.~B} \textbf{18} (1975), 138--154.
+\bibitem[Goel26]{Goel26} D.~Goel, The Lee (2026) conjecture on the diameters of order and chain polytopes fails in both directions, and other miscellanea, Zenodo, 2026 (expanded version of this paper), \url{https://doi.org/10.5281/zenodo.23351398}.
+\bibitem[HL19]{HL19} T.~Hibi and N.~Li, Cutting convex polytopes by hyperplanes, \emph{Mathematics} \textbf{7}(5) (2019), Article~381.
+\bibitem[HLSS17]{HLSS17} T.~Hibi, N.~Li, Y.~Sahara and A.~Shikama, The numbers of edges of the order polytope and the chain polytope of a finite partially ordered set, \emph{Discrete Math.} \textbf{340} (2017), 991--994.
+\bibitem[IT95]{IT95} Y.~T.~Ikebe and A.~Tamura, Ideal polytopes and face structures of some combinatorial optimization problems, \emph{Math. Programming} \textbf{71} (1995), 1--15.
+\bibitem[Lee26]{Lee26} J.~Lee, A refinement of the edge theorem for order and chain polytopes, arXiv:2610.07413, version~1, October 5, 2026. We cite the numbering of version~1; versions~2 and~3 (October 12 and 24, 2026) withdraw Conjecture~29.
+\bibitem[Sta86]{Sta86} R.~P.~Stanley, Two poset polytopes, \emph{Discrete Comput. Geom.} \textbf{1} (1986), 9--23.
+\end{thebibliography}
+\end{document}
